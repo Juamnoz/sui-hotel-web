@@ -18,7 +18,7 @@ const best = (n, px) => `img/${n}${IM[n] && IM[n][1] && px <= 1250 ? '-m' : ''}.
 /* ---------- Datos por conectar (los pone Sui) ---------- */
 const CONFIG = {
   whatsapp: '',          // ej. '573001234567' — vacío = modo demo (muestra el mensaje)
-  cloudbeds: '',         // ej. 'https://hotels.cloudbeds.com/reservation/XXXXXX'
+  cloudbeds: 'I0ZuHX',   // código del motor de Cloudbeds de Sui (hotels.cloudbeds.com/reservation/I0ZuHX)
   instagram: ''          // ej. 'https://instagram.com/...'
 };
 
@@ -632,7 +632,9 @@ function booking() {
     if (!ci.value || !co.value) { open(ci.value ? 'out' : 'in'); return toast(t(UI.dates)); }
     const adults = ad.value;
     if (!CONFIG.cloudbeds) return toast(`${t(UI.cbDemo)} ${ci.value} → ${co.value} · ${adults}`, 5200);
-    window.open(`${CONFIG.cloudbeds}#checkin=${ci.value}&checkout=${co.value}&adults=${adults}`, '_blank', 'noopener');
+    const url = `https://hotels.cloudbeds.com/${lang === 'en' ? 'en' : 'es'}/reservation/${CONFIG.cloudbeds}?currency=cop#checkin=${ci.value}&checkout=${co.value}&adults=${adults}`;
+    const w = window.open(url, '_blank');
+    if (w) w.opener = null; else location.href = url; // si el navegador bloquea la pestaña nueva, abre aquí mismo
   });
   sync();
 }
