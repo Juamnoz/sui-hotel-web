@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>SUI · Hotel de Diseño · El Poblado, Medellín</title>
+<meta name="description" content="Hotel de diseño de 8 suites en Patio Bonito, El Poblado, Medellín. Galería de diseño colombiano y Medias Nueves, cocina a deshoras.">
+<meta name="theme-color" content="#1C1E1C">
+<link rel="icon" type="image/png" href="img/symbol-dark.png">
+<link rel="preload" as="image" type="image/avif" imagesrcset="img/hero-2-m.avif 1200w, img/hero-2.avif 1600w" imagesizes="(max-width:720px) 230vw, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=46">
+</head>
+<body>
+
+<div class="daylight" id="daylight" aria-hidden="true"><div class="sun" id="sun"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader__mark" viewBox="0 0 60 120" aria-hidden="true">
+    <rect class="lp lp--a" x="4" y="4" width="20" height="70" rx="10"/>
+    <rect class="lp lp--b" x="36" y="46" width="20" height="70" rx="10"/>
+  </svg>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <a href="#inicio" class="header__logo" aria-label="SUI Hotel de Diseño">
+    <img src="img/logo-light.webp" alt="SUI casa de diseño" class="logo logo--light">
+    <img src="img/logo-dark.webp" alt="" class="logo logo--dark" aria-hidden="true">
+  </a>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="#concepto" data-i18n="nav.concept">Sui</a>
+    <a href="#suites" data-i18n="nav.suites">Suites</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#medias-nueves">Medias Nueves</a>
+    <a href="#eventos" data-i18n="nav.events">Eventos</a>
+    <a href="#barrio" data-i18n="nav.hood">El barrio</a>
+  </nav>
+  <div class="header__actions">
+    <div class="lang" role="group" aria-label="Idioma">
+      <button class="lang__btn is-active" data-lang="es">ES</button>
+      <span>/</span>
+      <button class="lang__btn" data-lang="en">EN</button>
+    </div>
+    <a href="#reservar" class="btn btn--solid btn--sm js-book" data-i18n="cta.book">Reservar</a>
+    <button class="burger" id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav>
+    <a href="#concepto" data-i18n="nav.concept">Sui</a>
+    <a href="#suites" data-i18n="nav.suites">Suites</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#medias-nueves">Medias Nueves</a>
+    <a href="#eventos" data-i18n="nav.events">Eventos</a>
+    <a href="#barrio" data-i18n="nav.hood">El barrio</a>
+  </nav>
+  <p class="mmenu__foot">Patio Bonito · El Poblado · Medellín</p>
+</div>
+
+<main>
+
+<!-- ============ 1. HERO: foto + nombre + motor ============ -->
+<section class="hero" id="inicio" data-theme="dark" data-bg="#F3F1EC">
+  <div class="hero__stage">
+    <div class="hero__frame" id="heroFrame">
+      <div class="hero__slides" aria-hidden="true">
+        <div class="hero__slide is-active"><picture><source type="image/avif" srcset="img/hero-2-m.avif 1200w, img/hero-2.avif 1600w" sizes="(max-width:720px) 230vw, 100vw"><source type="image/webp" srcset="img/hero-2-m.webp 1200w, img/hero-2.webp 1600w" sizes="(max-width:720px) 230vw, 100vw"><img src="img/hero-2.webp" alt="" fetchpriority="high" decoding="async"></picture></div>
+        <div class="hero__slide" data-img="hero-1"></div>
+        <div class="hero__slide" data-img="hero-3"></div>
+        <div class="hero__slide" data-img="hero-4"></div>
+      </div>
+      <div class="hero__shade"></div>
+    </div>
+
+    <div class="hero__brand">
+      <h1 class="hero__name"><img src="img/logo-light.webp" alt="SUI casa de diseño"></h1>
+      <p class="eyebrow eyebrow--light hero__eyebrow"><span data-i18n="hero.line">Hotel de diseño · 8 suites · El Poblado, Medellín</span></p>
+    </div>
+
+    <div class="hero__bottom">
+      <form class="booker" id="reservar" autocomplete="off">
+      <button type="button" class="booker__close" aria-label="Cerrar">×</button>
+      <div class="booker__field" data-pick="in" role="button" tabindex="0" aria-haspopup="dialog">
+        <span data-i18n="book.in">Llegada</span>
+        <b class="booker__val" id="ciVal">—</b>
+        <input type="hidden" name="checkin" id="checkin">
+      </div>
+      <div class="booker__field" data-pick="out" role="button" tabindex="0" aria-haspopup="dialog">
+        <span data-i18n="book.out">Salida</span>
+        <b class="booker__val" id="coVal">—</b>
+        <input type="hidden" name="checkout" id="checkout">
+      </div>
+      <div class="booker__field booker__field--sm" data-pick="guests" role="button" tabindex="0" aria-haspopup="dialog">
+        <span data-i18n="book.guests">Huéspedes</span>
+        <b class="booker__val" id="adVal">2</b>
+        <input type="hidden" name="adults" id="adults" value="2">
+      </div>
+      <button type="submit" class="btn btn--solid booker__go"><span data-i18n="book.go">Ver disponibilidad</span> <i class="arrow"></i></button>
+      <p class="booker__perk" data-i18n="book.perk">Reserva directo: mejor tarifa y un tinto de bienvenida en Medias Nueves.</p>
+    </form>
+      <button type="button" class="btn btn--light hero__bookbtn" id="openBooker"><span data-i18n="cta.book">Reservar</span> <i class="arrow"></i></button>
+      <div class="hero__dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1b. LA FRASE con las piezas de la casa ============ -->
+<section class="claim" id="frase" data-theme="light" data-bg="#F3F1EC">
+  <div class="claim__stage">
+    <div class="claim__cards" aria-hidden="true">
+      <figure class="hcard" style="--x:-38vw;--y:-14vh;--r:-9deg;--w:clamp(120px,13vw,210px)" data-depth="1.2"><div class="hcard__m"><div class="hcard__p"><div class="hcard__f hcard__f--swing"><picture><source type="image/avif" srcset="img/pz-chinchorro.avif 667w" sizes="(max-width:720px) 44vw, 29vw"><source type="image/webp" srcset="img/pz-chinchorro.webp 667w" sizes="(max-width:720px) 44vw, 29vw"><img src="img/pz-chinchorro.webp" alt="" loading="lazy" decoding="async"></picture></div></div></div></figure>
+      <figure class="hcard" style="--x:37vw;--y:-12vh;--r:8deg;--w:clamp(110px,11vw,180px)" data-depth="0.8"><div class="hcard__m"><div class="hcard__p"><div class="hcard__f"><picture><source type="image/avif" srcset="img/pz-lampara.avif 667w" sizes="(max-width:720px) 44vw, 29vw"><source type="image/webp" srcset="img/pz-lampara.webp 667w" sizes="(max-width:720px) 44vw, 29vw"><img src="img/pz-lampara.webp" alt="" loading="lazy" decoding="async"></picture></div></div></div></figure>
+      <figure class="hcard" style="--x:-40vw;--y:20vh;--r:6deg;--w:clamp(110px,11.5vw,190px)" data-depth="1.5"><div class="hcard__m"><div class="hcard__p"><div class="hcard__f"><picture><source type="image/avif" srcset="img/mn-cafe.avif 800w" sizes="(max-width:720px) 68vw, 21vw"><source type="image/webp" srcset="img/mn-cafe.webp 800w" sizes="(max-width:720px) 68vw, 21vw"><img src="img/mn-cafe.webp" alt="" loading="lazy" decoding="async"></picture></div></div></div></figure>
+      <figure class="hcard" style="--x:39vw;--y:17vh;--r:-7deg;--w:clamp(120px,12.5vw,200px)" data-depth="1.1"><div class="hcard__m"><div class="hcard__p"><div class="hcard__f"><picture><source type="image/avif" srcset="img/pz-ceramica.avif 667w" sizes="(max-width:720px) 44vw, 29vw"><source type="image/webp" srcset="img/pz-ceramica.webp 667w" sizes="(max-width:720px) 44vw, 29vw"><img src="img/pz-ceramica.webp" alt="" loading="lazy" decoding="async"></picture></div></div></div></figure>
+      <figure class="hcard" style="--x:-25vw;--y:32vh;--r:-12deg;--w:clamp(100px,10vw,160px)" data-depth="0.6"><div class="hcard__m"><div class="hcard__p"><div class="hcard__f"><picture><source type="image/avif" srcset="img/concept-tejido.avif 800w" sizes="(max-width:720px) 100vw, 10vw"><source type="image/webp" srcset="img/concept-tejido.webp 800w" sizes="(max-width:720px) 100vw, 10vw"><img src="img/concept-tejido.webp" alt="" loading="lazy" decoding="async"></picture></div></div></div></figure>
+      <figure class="hcard" style="--x:25vw;--y:33vh;--r:11deg;--w:clamp(100px,10vw,160px)" data-depth="0.9"><div class="hcard__m"><div class="hcard__p"><div class="hcard__f"><picture><source type="image/avif" srcset="img/art-2.avif 933w" sizes="(max-width:720px) 82vw, 29vw"><source type="image/webp" srcset="img/art-2.webp 933w" sizes="(max-width:720px) 82vw, 29vw"><img src="img/art-2.webp" alt="" loading="lazy" decoding="async"></picture></div></div></div></figure>
+      <figure class="hcard" style="--x:-27vw;--y:-30vh;--r:5deg;--w:clamp(90px,8vw,130px)" data-depth="0.5"><div class="hcard__m"><div class="hcard__p"><div class="hcard__f"><picture><source type="image/avif" srcset="img/ig-2.avif 600w" sizes="(max-width:720px) 43vw, 10vw"><source type="image/webp" srcset="img/ig-2.webp 600w" sizes="(max-width:720px) 43vw, 10vw"><img src="img/ig-2.webp" alt="" loading="lazy" decoding="async"></picture></div></div></div></figure>
+      <figure class="hcard" style="--x:25vw;--y:-33vh;--r:-5deg;--w:clamp(90px,8vw,130px)" data-depth="0.7"><div class="hcard__m"><div class="hcard__p"><div class="hcard__f"><picture><source type="image/avif" srcset="img/pz-tapete.avif 667w" sizes="(max-width:720px) 100vw, 8vw"><source type="image/webp" srcset="img/pz-tapete.webp 667w" sizes="(max-width:720px) 100vw, 8vw"><img src="img/pz-tapete.webp" alt="" loading="lazy" decoding="async"></picture></div></div></div></figure>
+    </div>
+    <div class="claim__content">
+      <p class="eyebrow"><span data-i18n="claim.eyebrow">Piezas de la casa</span></p>
+      <h2 class="claim__title">
+        <span data-i18n="hero.t1">La Colombia</span><br>
+        <span data-i18n="hero.t2">que no se puede</span><br>
+        <em data-i18n="hero.t3">copiar.</em>
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. CONCEPTO ============ -->
+<section class="concept" id="concepto" data-bg="#F3F1EC" data-theme="light">
+  <div class="bento">
+    <figure class="bento__a"><picture><source type="image/avif" srcset="img/concept-chinchorro.avif 933w" sizes="(max-width:720px) 90vw, 34vw"><source type="image/webp" srcset="img/concept-chinchorro.webp 933w" sizes="(max-width:720px) 90vw, 34vw"><img src="img/concept-chinchorro.webp" alt="Chinchorro rojo colgado en la escalera de Sui" loading="lazy"></picture><figcaption data-i18n="concept.capA">Chinchorro wayuu · escalera principal</figcaption></figure>
+
+    <div class="bento__word reveal">
+      <p class="eyebrow eyebrow--light" data-i18n="concept.eyebrow">Süi · sustantivo</p>
+      <p class="bento__sui">Süi</p>
+      <p class="bento__def" data-i18n="concept.def">Chinchorro, hamaca en wayuunaiki. Un símbolo de origen, pausa y hogar.</p>
+    </div>
+
+    <figure class="bento__b"><picture><source type="image/avif" srcset="img/concept-patio-m.avif 1200w, img/concept-patio.avif 1600w" sizes="(max-width:720px) 90vw, 33vw"><source type="image/webp" srcset="img/concept-patio-m.webp 1200w, img/concept-patio.webp 1600w" sizes="(max-width:720px) 90vw, 33vw"><img src="img/concept-patio.webp" alt="Patio interior con chinchorro y árbol" loading="lazy"></picture></figure>
+
+    <div class="bento__text reveal">
+      <p class="bento__lead" data-i18n="concept.lead">Somos un hotel de diseño inspirado en la Colombia más auténtica. Un lugar donde cada espacio reinterpreta aquello que hace único a nuestro país.</p>
+      <p class="bento__body" data-i18n="concept.body">Fibras tejidas a mano, baldosa, cerámica, plantas y luz de tarde. Artesanos y diseñadores colombianos en cada rincón de la casa, y casi todo lo que ves, también lo puedes llevar.</p>
+      <a href="#suites" class="link-arrow"><span data-i18n="concept.cta">Conocer las habitaciones</span> <i class="arrow"></i></a>
+    </div>
+
+    <a href="#makers" class="bento__c weave" data-cursor="Ver">
+      <span class="weave__img" data-lazybg="concept-tejido" role="img" aria-label="Textura de fibra tejida a mano"></span>
+      <span class="weave__txt"><b data-i18n="concept.weaveT">Cada pieza tiene nombre y apellido.</b><small data-i18n="concept.weaveS">Hecho a mano · Fibra tejida</small></span>
+      <i class="arrow"></i>
+    </a>
+
+    <div class="bento__facts">
+      <a href="#suites" class="fact" data-lazybg="kogui-1" data-cursor="Ver"><b>8</b><span data-i18n="concept.f1">suites de diseño</span><i class="arrow"></i></a>
+      <a href="#galerie" class="fact" data-lazybg="gal-sala" data-cursor="Ver"><b>1</b><span data-i18n="concept.f2">galería de diseño colombiano</span><i class="arrow"></i></a>
+      <a href="#medias-nueves" class="fact" data-lazybg="mn-terraza" data-cursor="Ver"><b>1</b><span data-i18n="concept.f3">café a deshoras</span><i class="arrow"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- manifesto -->
+<section class="manifesto" data-theme="dark" aria-label="Manifiesto">
+  <video class="man__video js-lazyvid" muted loop playsinline preload="none" poster="video/manifiesto.webp" aria-hidden="true" data-src="video/manifiesto.mp4"></video>
+  <div class="manifesto__inner">
+    <p class="eyebrow eyebrow--light" data-i18n="man.eyebrow">Manifiesto</p>
+    <p class="manifesto__big" data-i18n="man.big">Un país nunca cabe en una postal.</p>
+    <ul class="manifesto__lines">
+      <li data-i18n="man.l1">Vive en la textura de una fibra tejida a mano.</li>
+      <li data-i18n="man.l2">En el café que alguien prepara como si fuera un ritual.</li>
+      <li data-i18n="man.l3">En una conversación inesperada.</li>
+      <li data-i18n="man.l4">En el diseño que nace de una tradición centenaria.</li>
+      <li data-i18n="man.l5">En los detalles que casi nadie mira.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 3. SUITES ============ -->
+<section class="suites" id="suites" data-bg="#EEE7DC" data-theme="light">
+  <div class="suites__stage">
+  <header class="section-head">
+    <p class="eyebrow" data-i18n="suites.eyebrow">Las 8 suites</p>
+    <h2 class="h2 reveal" data-i18n="suites.title">Ocho casas dentro de una casa.</h2>
+    <p class="section-head__sub reveal" data-i18n="suites.sub">Cada suite lleva el nombre de un pueblo de Colombia y guarda piezas de artesanos y diseñadores que puedes conocer, usar y llevar.</p>
+  </header>
+
+  <div class="sfilter" id="sFilter" role="group" aria-label="Filtrar suites"></div>
+  <div class="suites__ghost" id="suitesGhost" aria-hidden="true">Wayú</div>
+  <div class="suites__grid" id="suitesGrid"><!-- rendered by app.js --></div>
+  <div class="suites__foot" aria-hidden="true"><span class="suites__count"><b id="suitesN">01</b> / 08</span><div class="suites__progress"><i id="suitesBar"></i></div></div>
+  </div>
+
+  <div class="amenities">
+    <div class="amenities__item reveal">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c4 6 8 10 8 16a8 8 0 0 1-16 0c0-6 4-10 8-16Z"/></svg>
+      <h4 data-i18n="am.bath">Piel de Semilla</h4>
+      <p data-i18n="am.bathp">Amenidades orgánicas de una marca local.</p>
+    </div>
+    <div class="amenities__item reveal">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="6" width="18" height="28" rx="2"/><path d="M11 16h18M15 11v2M15 20v4"/></svg>
+      <h4 data-i18n="am.bar">Minibar local</h4>
+      <p data-i18n="am.barp">Productos artesanales y saludables de aquí.</p>
+    </div>
+    <div class="amenities__item reveal">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 16a20 20 0 0 1 28 0M11 21a13 13 0 0 1 18 0M16 26a6 6 0 0 1 8 0"/><circle cx="20" cy="31" r="1.5"/></svg>
+      <h4>Wifi</h4>
+      <p data-i18n="am.wifip">Alta velocidad en toda la casa.</p>
+    </div>
+    <div class="amenities__item reveal">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="18" rx="2"/><path d="M15 32h10M20 27v5"/></svg>
+      <h4>TV · Netflix</h4>
+      <p data-i18n="am.tvp">Para las noches de quedarse adentro.</p>
+    </div>
+    <div class="amenities__item reveal">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 30h24M12 30V18l8-7 8 7v12M17 30v-7h6v7"/></svg>
+      <h4>Housekeeping</h4>
+      <p data-i18n="am.hkp">Agua caliente al instante y casa siempre lista.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. SUI GALERIE ============ -->
+<section class="galerie" id="galerie" data-bg="#1C1E1C" data-theme="dark">
+  <div class="galerie__hero">
+    <div class="galerie__heroimg parallax-bg" data-lazybg="gal-cover"></div>
+    <div class="gcards" aria-hidden="true">
+      <figure class="gcard g1" data-depth="0.5"><div class="gcard__m"><div class="gcard__p"><picture><source type="image/avif" srcset="img/art-3.avif 800w" sizes="(max-width:720px) 82vw, 54vw"><source type="image/webp" srcset="img/art-3.webp 800w" sizes="(max-width:720px) 82vw, 54vw"><img src="img/art-3.webp" alt="" loading="lazy" decoding="async"></picture></div></div></figure>
+      <figure class="gcard g2" data-depth="1"><div class="gcard__m"><div class="gcard__p"><picture><source type="image/avif" srcset="img/art-6.avif 800w" sizes="(max-width:720px) 109vw, 45vw"><source type="image/webp" srcset="img/art-6.webp 800w" sizes="(max-width:720px) 109vw, 45vw"><img src="img/art-6.webp" alt="" loading="lazy" decoding="async"></picture></div></div></figure>
+      <figure class="gcard g3" data-depth="1.6"><div class="gcard__m"><div class="gcard__p"><picture><source type="image/avif" srcset="img/art-4.avif 800w" sizes="(max-width:720px) 90vw, 32vw"><source type="image/webp" srcset="img/art-4.webp 800w" sizes="(max-width:720px) 90vw, 32vw"><img src="img/art-4.webp" alt="" loading="lazy" decoding="async"></picture></div></div></figure>
+    </div>
+    <div class="galerie__herotext">
+      <div class="lockup">
+        <img src="img/symbol-light.webp" alt="" class="lockup__mark" loading="lazy" decoding="async">
+        <span class="lockup__txt">SUI <b>/</b> GALERIE</span>
+      </div>
+      <h2 class="h1 reveal" data-i18n="gal.title">El corazón de Sui.</h2>
+      <p class="reveal" data-i18n="gal.sub">Una galería y una tienda a la vez. Lo que ves y usas en el hotel también se puede llevar a casa: diseño, artesanía y arte colombiano.</p>
+      <div class="btn-row reveal">
+        <a href="#tienda" class="btn btn--light" data-i18n="gal.shop">Comprar</a>
+        <a href="#agenda" class="btn btn--ghost-light" data-i18n="gal.agenda">Ver agenda</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- marca destacada -->
+  <div class="featured" data-lazybg="art-7" data-bgvar="--fbg">
+    <div class="featured__text">
+      <p class="eyebrow eyebrow--light" data-i18n="gal.featured">Marca destacada · Temporada 01</p>
+      <h3 class="h2">Taller Sostenibilismo</h3>
+      <p data-i18n="gal.featuredp">Cada temporada abrimos la galería a una marca colombiana: su historia, su taller y sus piezas. Empezamos con Taller Sostenibilismo, un taller donde el oficio, el material y el tiempo valen tanto como el objeto terminado.</p>
+      <ul class="featured__facts">
+        <li><span data-i18n="gal.f1k">Origen</span><b>Medellín, Antioquia</b></li>
+        <li><span data-i18n="gal.f2k">Técnica</span><b data-i18n="gal.f2v">Talla, ensamblaje y material recuperado</b></li>
+        <li><span data-i18n="gal.f3k">Piezas</span><b data-i18n="gal.f3v">Ediciones limitadas</b></li>
+      </ul>
+      <a href="#tienda" class="link-arrow link-arrow--light"><span data-i18n="gal.featuredcta">Ver piezas del taller</span> <i class="arrow"></i></a>
+    </div>
+    <div class="featured__mosaic" data-cursor="Ver">
+      <figure class="m1" data-depth="0.6"><div class="fm__m"><div class="fm__p"><picture><source type="image/avif" srcset="img/art-1.avif 933w" sizes="(max-width:720px) 90vw, 46vw"><source type="image/webp" srcset="img/art-1.webp 933w" sizes="(max-width:720px) 90vw, 46vw"><img src="img/art-1.webp" alt="Artista en su taller" loading="lazy"></picture></div></div></figure>
+      <figure class="m2" data-depth="1.2"><div class="fm__m"><div class="fm__p"><picture><source type="image/avif" srcset="img/art-2.avif 933w" sizes="(max-width:720px) 82vw, 29vw"><source type="image/webp" srcset="img/art-2.webp 933w" sizes="(max-width:720px) 82vw, 29vw"><img src="img/art-2.webp" alt="Manos sosteniendo una pieza de madera" loading="lazy"></picture></div></div></figure>
+      <figure class="m3" data-depth="1.7"><div class="fm__m"><div class="fm__p"><picture><source type="image/avif" srcset="img/art-5.avif 933w" sizes="(max-width:720px) 69vw, 29vw"><source type="image/webp" srcset="img/art-5.webp 933w" sizes="(max-width:720px) 69vw, 29vw"><img src="img/art-5.webp" alt="Piezas colgadas en el taller" loading="lazy"></picture></div></div></figure>
+      <figure class="m4" data-depth="0.9"><div class="fm__m"><div class="fm__p"><picture><source type="image/avif" srcset="img/art-7.avif 933w" sizes="(max-width:720px) 90vw, 18vw"><source type="image/webp" srcset="img/art-7.webp 933w" sizes="(max-width:720px) 90vw, 18vw"><img src="img/art-7.webp" alt="Interior del taller" loading="lazy"></picture></div></div></figure>
+      <figure class="m5" data-depth="2.2"><div class="fm__m"><div class="fm__p"><picture><source type="image/avif" srcset="img/art-8.avif 800w" sizes="(max-width:720px) 69vw, 20vw"><source type="image/webp" srcset="img/art-8.webp 800w" sizes="(max-width:720px) 69vw, 20vw"><img src="img/art-8.webp" alt="Detalle de herramientas en blanco y negro" loading="lazy"></picture></div></div></figure>
+    </div>
+  </div>
+
+
+  <!-- marcas y manos -->
+  <div class="makers" id="makers">
+    <div class="makers__head">
+      <p class="eyebrow eyebrow--light" data-i18n="mk.eyebrow">En la casa</p>
+      <h3 class="h2" data-i18n="mk.title">Marcas y manos.</h3>
+    </div>
+    <ul class="makers__list">
+      <li class="maker" data-img="img/art-7.webp"><span class="maker__n">01</span><b>Taller Sostenibilismo</b><span class="maker__m" data-i18n="mk.m1">Medellín · Material recuperado</span><i class="arrow"></i></li>
+      <li class="maker" data-img="img/amen-bano.webp"><span class="maker__n">02</span><b>Piel de Semilla</b><span class="maker__m" data-i18n="mk.m2">Cuidado corporal orgánico</span><i class="arrow"></i></li>
+      <li class="maker" data-img="img/pz-chinchorro.webp"><span class="maker__n">03</span><b data-i18n="mk.n3">Tejedoras wayuu</b><span class="maker__m" data-i18n="mk.m3">La Guajira · Chinchorros</span><i class="arrow"></i></li>
+      <li class="maker" data-img="img/pz-ceramica.webp"><span class="maker__n">04</span><b data-i18n="mk.n4">Alfarería del Tolima</b><span class="maker__m" data-i18n="mk.m4">Barro bruñido</span><i class="arrow"></i></li>
+      <li class="maker" data-img="img/mn-carta.webp"><span class="maker__n">05</span><b>Medias Nueves</b><span class="maker__m" data-i18n="mk.m5">Cocina a deshoras</span><i class="arrow"></i></li>
+    </ul>
+    <div class="makers__float" id="makersFloat" aria-hidden="true"><img src="img/art-7.webp" alt="" loading="lazy" decoding="async"></div>
+  </div>
+
+  <!-- marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Diseño</span><i></i><span>Artesanía</span><i></i><span>Arte colombiano</span><i></i><span>Curaduría</span><i></i><span>Sui Generis</span><i></i>
+      <span>Diseño</span><i></i><span>Artesanía</span><i></i><span>Arte colombiano</span><i></i><span>Curaduría</span><i></i><span>Sui Generis</span><i></i>
+    </div>
+  </div>
+
+  <!-- lanzamientos / tienda -->
+  <div class="shop" id="tienda">
+    <header class="shop__head">
+      <div>
+        <p class="eyebrow eyebrow--light" data-i18n="gal.newEyebrow">Últimos lanzamientos</p>
+        <h3 class="h2" data-i18n="gal.newTitle">Piezas que viven en la casa.</h3>
+      </div>
+      <p class="shop__note" data-i18n="gal.newNote">Pide cualquier pieza por WhatsApp. Ediciones limitadas, stock a la vista.</p>
+    </header>
+    <div class="shop__grid" id="shopGrid"><!-- app.js --></div>
+  </div>
+
+  <!-- agenda -->
+  <div class="agenda" id="agenda">
+    <div class="agenda__head">
+      <p class="eyebrow eyebrow--light" data-i18n="gal.agEyebrow">Agenda cultural</p>
+      <h3 class="h2" data-i18n="gal.agTitle">Pasa algo en la casa.</h3>
+      <picture><source type="image/avif" srcset="img/gal-libros-m.avif 1200w, img/gal-libros.avif 1600w" sizes="(max-width:720px) 102vw, 35vw"><source type="image/webp" srcset="img/gal-libros-m.webp 1200w, img/gal-libros.webp 1600w" sizes="(max-width:720px) 102vw, 35vw"><img src="img/gal-libros.webp" alt="Recepción con piezas de la galería" loading="lazy"></picture>
+    </div>
+    <ol class="agenda__list" id="agendaList"><!-- app.js --></ol>
+  </div>
+</section>
+
+<!-- ============ 5. MEDIAS NUEVES ============ -->
+<section class="mn" id="medias-nueves" data-bg="#E7D3B1" data-theme="light">
+  <div class="mn__top">
+    <div class="mn__brand">
+      <p class="mn__sticker" data-i18n="mn.sticker">cocina a deshoras</p>
+      <h2 class="mn__title">Medias<br>Nueves</h2>
+      <p class="mn__lead" data-i18n="mn.lead">Un café que celebra la cocina colombiana con un enfoque moderno. Tinto de capete, empanada de iglesia, arepa de mote… y creemos fielmente que lo que no mata, engorda.</p>
+      <div class="mn__hours">
+        <div><span data-i18n="mn.h1k">Lunes a domingo</span><b>7:00 a.m. – 5:00 p.m.</b></div>
+        <div><span data-i18n="mn.h2k">Desayunos todo el día</span><b>@mediasnueves.mde</b></div>
+      </div>
+      <a href="#" class="btn btn--ink js-wa" data-wa="mn"><span data-i18n="mn.cta">Reservar mesa</span> <i class="arrow"></i></a>
+    </div>
+    <div class="mn__reel">
+      <div class="phone">
+        <video class="js-lazyvid" data-src="video/c2610.mp4" poster="video/c2610.webp" muted loop playsinline preload="none"></video>
+      </div>
+      <figure class="mn__card"><picture><source type="image/avif" srcset="img/mn-carta.avif 933w" sizes="(max-width:720px) 89vw, 38vw"><source type="image/webp" srcset="img/mn-carta.webp 933w" sizes="(max-width:720px) 89vw, 38vw"><img src="img/mn-carta.webp" alt="Carta de Medias Nueves" loading="lazy"></picture></figure>
+    </div>
+  </div>
+
+  <div class="mn__band">
+    <div class="mn__marquee" aria-hidden="true"><div class="mn__mq">
+      <span>Tinto de capete</span><i>✺</i><span class="o">Empanada de iglesia</span><i>✺</i><span>Arepa de mote</span><i>✺</i><span class="o">Lo que no mata, engorda</span><i>✺</i>
+      <span>Tinto de capete</span><i>✺</i><span class="o">Empanada de iglesia</span><i>✺</i><span>Arepa de mote</span><i>✺</i><span class="o">Lo que no mata, engorda</span><i>✺</i>
+    </div></div>
+    <div class="mn__row" id="mnDishes"><!-- app.js --></div>
+  </div>
+</section>
+
+<!-- ============ 6. EVENTOS ============ -->
+<section class="events" id="eventos" data-bg="#EFE9E0" data-theme="light">
+  <header class="section-head">
+    <p class="eyebrow" data-i18n="ev.eyebrow">Eventos y buyout</p>
+    <h2 class="h2 reveal" data-i18n="ev.title">La casa es tuya.</h2>
+    <p class="section-head__sub reveal" data-i18n="ev.sub">Cenas, lanzamientos, retiros de equipo o la casa completa para tu gente.</p>
+  </header>
+  <div class="events__grid">
+    <article class="ecard">
+      <figure><picture><source type="image/avif" srcset="img/ev-mesa-m.avif 1200w, img/ev-mesa.avif 1600w" sizes="(max-width:720px) 234vw, 90vw"><source type="image/webp" srcset="img/ev-mesa-m.webp 1200w, img/ev-mesa.webp 1600w" sizes="(max-width:720px) 234vw, 90vw"><img src="img/ev-mesa.webp" alt="Mesa larga en la sala común" loading="lazy"></picture></figure>
+      <div class="ecard__body">
+        <span class="ecard__n">01</span>
+        <h3 data-i18n="ev.c1">Eventos íntimos</h3>
+        <p data-i18n="ev.c1p">Cenas, lanzamientos y celebraciones pequeñas en la sala, la galería o la terraza.</p>
+        <button class="btn btn--light btn--sm js-quote" data-type="intimo"><span data-i18n="ev.quote">Cotizar</span> <i class="arrow"></i></button>
+      </div>
+    </article>
+    <article class="ecard">
+      <figure><picture><source type="image/avif" srcset="img/ev-buyout-m.avif 1200w, img/ev-buyout.avif 1600w" sizes="(max-width:720px) 234vw, 90vw"><source type="image/webp" srcset="img/ev-buyout-m.webp 1200w, img/ev-buyout.webp 1600w" sizes="(max-width:720px) 234vw, 90vw"><img src="img/ev-buyout.webp" alt="Recepción con chinchorro y patio" loading="lazy"></picture></figure>
+      <div class="ecard__body">
+        <span class="ecard__n">02</span>
+        <h3 data-i18n="ev.c2">Buyout del hotel completo</h3>
+        <p data-i18n="ev.c2p">Las 8 suites, la galería y Medias Nueves solo para ti y tus invitados.</p>
+        <button class="btn btn--light btn--sm js-quote" data-type="buyout"><span data-i18n="ev.quote">Cotizar</span> <i class="arrow"></i></button>
+      </div>
+    </article>
+    <article class="ecard">
+      <figure><picture><source type="image/avif" srcset="img/ev-terraza-m.avif 1200w, img/ev-terraza.avif 1800w" sizes="(max-width:720px) 234vw, 90vw"><source type="image/webp" srcset="img/ev-terraza-m.webp 1200w, img/ev-terraza.webp 1800w" sizes="(max-width:720px) 234vw, 90vw"><img src="img/ev-terraza.webp" alt="Terraza con plantas y mesas" loading="lazy"></picture></figure>
+      <div class="ecard__body">
+        <span class="ecard__n">03</span>
+        <h3 data-i18n="ev.c3">Corporativo y estadía extendida</h3>
+        <p data-i18n="ev.c3p">Equipos en viaje de trabajo, temporadas largas y tarifas por noche acordadas.</p>
+        <button class="btn btn--light btn--sm js-quote" data-type="corporativo"><span data-i18n="ev.quote">Cotizar</span> <i class="arrow"></i></button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 7. RESEÑAS ============ -->
+<section class="reviews" id="resenas" data-bg="#E6E0D5" data-theme="light">
+  <div class="reviews__score">
+    <p class="eyebrow" data-i18n="rv.eyebrow">Reseñas de Google</p>
+    <div class="reviews__num">4,9</div>
+    <div class="stars" aria-label="5 estrellas">★★★★★</div>
+    <p class="reviews__count" data-i18n="rv.count">Basado en reseñas de huéspedes</p>
+    <a href="https://www.google.com/maps/search/SUI+Hotel+de+Dise%C3%B1o+Medell%C3%ADn" target="_blank" rel="noopener" class="link-arrow"><span data-i18n="rv.cta">Ver en Google</span> <i class="arrow"></i></a>
+    <p class="demo-note" data-i18n="rv.demo">Contenido de ejemplo: aquí se conecta el widget de Google Reseñas.</p>
+  </div>
+  <div class="reviews__track" id="reviewsTrack"><!-- app.js --></div>
+</section>
+
+<!-- ============ 8. EL BARRIO ============ -->
+<section class="hood" id="barrio" data-bg="#F1EEE7" data-theme="light">
+  <header class="section-head">
+    <p class="eyebrow" data-i18n="hood.eyebrow">Medellín y El Poblado</p>
+    <h2 class="h2 reveal" data-i18n="hood.title">De la ciudad a la esquina.</h2>
+  </header>
+
+  <div class="zoomin" id="zoomin">
+    <article class="lv is-on" data-i="0" tabindex="0">
+      <figure class="lv__img" data-curtain="1"><picture><source type="image/avif" srcset="img/br-celosia-m.avif 1200w, img/br-celosia.avif 1800w" sizes="(max-width:720px) 200vw, 62vw"><source type="image/webp" srcset="img/br-celosia-m.webp 1200w, img/br-celosia.webp 1800w" sizes="(max-width:720px) 200vw, 62vw"><img src="img/br-celosia.webp" alt="" loading="lazy"></picture></figure>
+      <span class="lv__v">01 · Medellín</span>
+      <div class="lv__body">
+        <span class="lv__n">01 <i data-i18n="hood.s1">Ciudad</i></span>
+        <h3>Medellín</h3>
+        <p data-i18n="hood.l1">Clima templado todo el año, la ciudad de la eterna primavera. Rodeada de montañas, con una escena viva de diseño, cocina y música.</p>
+      </div>
+    </article>
+    <article class="lv" data-i="1" tabindex="0">
+      <figure class="lv__img" data-curtain="1"><picture><source type="image/avif" srcset="img/br-jardin-m.avif 1200w, img/br-jardin.avif 1600w" sizes="(max-width:720px) 200vw, 62vw"><source type="image/webp" srcset="img/br-jardin-m.webp 1200w, img/br-jardin.webp 1600w" sizes="(max-width:720px) 200vw, 62vw"><img src="img/br-jardin.webp" alt="" loading="lazy"></picture></figure>
+      <span class="lv__v">02 · El Poblado</span>
+      <div class="lv__body">
+        <span class="lv__n">02 <i data-i18n="hood.s2">Comuna 14</i></span>
+        <h3>El Poblado</h3>
+        <p data-i18n="hood.l2">La zona más activa para viajeros: restaurantes, cafés, bares, tiendas de diseño y parques. Cerca del Parque del Poblado, el Parque Lleras y Provenza.</p>
+      </div>
+    </article>
+    <article class="lv" data-i="2" tabindex="0">
+      <figure class="lv__img" data-curtain="1"><picture><source type="image/avif" srcset="img/br-calle-m.avif 1200w, img/br-calle.avif 2000w" sizes="(max-width:720px) 200vw, 62vw"><source type="image/webp" srcset="img/br-calle-m.webp 1200w, img/br-calle.webp 2000w" sizes="(max-width:720px) 200vw, 62vw"><img src="img/br-calle.webp" alt="" loading="lazy"></picture></figure>
+      <span class="lv__v">03 · Patio Bonito</span>
+      <div class="lv__body">
+        <span class="lv__n">03 <i data-i18n="hood.s3">Barrio</i></span>
+        <h3>Patio Bonito</h3>
+        <p data-i18n="hood.l3">Residencial, arborizado y tranquilo. Calma para descansar, a pocos minutos caminando de todo y conectado con la CicloRuta de Las Vegas.</p>
+      </div>
+    </article>
+    <div class="zoomin__addr">Cra. 47A # 5-67 · Patio Bonito</div>
+  </div>
+
+  <div class="walk">
+    <div class="radar" id="radar">
+      <div class="radar__tabs">
+        <button class="is-active" data-v="radar" data-i18n="hood.v1">A pie</button>
+        <button data-v="map" data-i18n="hood.v2">Mapa</button>
+      </div>
+      <div class="radar__plot" id="radarPlot">
+        <div class="radar__ring" style="--r:1"><span>5 min</span></div>
+        <div class="radar__ring" style="--r:2"><span>10 min</span></div>
+        <div class="radar__ring" style="--r:3"><span>15 min</span></div>
+        <div class="radar__ring" style="--r:4"><span>20 min</span></div>
+        <div class="radar__ring" style="--r:5"><span>25 min</span></div>
+        <div class="radar__axis"><i>N</i></div>
+        <div class="radar__dots" id="radarDots"><!-- app.js --></div>
+        <div class="radar__me"><img src="img/symbol-light.webp" alt="" loading="lazy" decoding="async"><span>SUI</span></div>
+      </div>
+      <p class="radar__note" data-i18n="hood.note">Minutos a pie desde Sui. Esquema, no a escala.</p>
+      <div class="radar__map">
+        <iframe title="Mapa de Sui" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://www.google.com/maps?q=Cra.+47A+%23+5-67,+Patio+Bonito,+El+Poblado,+Medell%C3%ADn&z=15&output=embed"></iframe>
+      </div>
+    </div>
+    <div class="walk__guide">
+      <h3 class="h3" data-i18n="hood.walk">Guía a pie</h3>
+      <div class="chips" id="chips">
+        <button class="chip is-active" data-cat="all" data-i18n="cat.all">Todo</button>
+        <button class="chip" data-cat="cafe" data-i18n="cat.cafe">Café</button>
+        <button class="chip" data-cat="comer" data-i18n="cat.comer">Comer</button>
+        <button class="chip" data-cat="diseno" data-i18n="cat.diseno">Diseño</button>
+        <button class="chip" data-cat="verde" data-i18n="cat.verde">Verde</button>
+      </div>
+      <ul class="spots" id="spots" data-lenis-prevent><!-- app.js --></ul>
+      <a class="btn btn--ink" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Cra.+47A+%23+5-67,+Medell%C3%ADn"><span data-i18n="hood.cta">Cómo llegar</span> <i class="arrow"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. INSTAGRAM ============ -->
+<section class="ig" id="instagram" data-bg="#F1EEE7" data-theme="light">
+  <header class="ig__head">
+    <p class="eyebrow" data-i18n="ig.eyebrow">En Instagram</p>
+    <a href="#" class="ig__handle js-ig">@suihoteldediseno</a>
+    <a href="#" class="btn btn--ink btn--sm js-ig" data-i18n="ig.cta">Seguir</a>
+  </header>
+  <div class="ig__grid" data-cursor="Instagram">
+    <a href="#" class="js-ig"><picture><source type="image/avif" srcset="img/ig-1.avif 600w" sizes="(max-width:720px) 43vw, 15vw"><source type="image/webp" srcset="img/ig-1.webp 600w" sizes="(max-width:720px) 43vw, 15vw"><img src="img/ig-1.webp" alt="" loading="lazy"></picture></a>
+    <a href="#" class="js-ig"><picture><source type="image/avif" srcset="img/ig-2.avif 600w" sizes="(max-width:720px) 43vw, 10vw"><source type="image/webp" srcset="img/ig-2.webp 600w" sizes="(max-width:720px) 43vw, 10vw"><img src="img/ig-2.webp" alt="" loading="lazy"></picture></a>
+    <a href="#" class="js-ig"><picture><source type="image/avif" srcset="img/ig-3.avif 600w" sizes="(max-width:720px) 43vw, 15vw"><source type="image/webp" srcset="img/ig-3.webp 600w" sizes="(max-width:720px) 43vw, 15vw"><img src="img/ig-3.webp" alt="" loading="lazy"></picture></a>
+    <a href="#" class="js-ig"><picture><source type="image/avif" srcset="img/ig-4.avif 600w" sizes="(max-width:720px) 43vw, 15vw"><source type="image/webp" srcset="img/ig-4.webp 600w" sizes="(max-width:720px) 43vw, 15vw"><img src="img/ig-4.webp" alt="" loading="lazy"></picture></a>
+    <a href="#" class="js-ig"><picture><source type="image/avif" srcset="img/ig-5.avif 600w" sizes="(max-width:720px) 43vw, 15vw"><source type="image/webp" srcset="img/ig-5.webp 600w" sizes="(max-width:720px) 43vw, 15vw"><img src="img/ig-5.webp" alt="" loading="lazy"></picture></a>
+    <a href="#" class="js-ig"><picture><source type="image/avif" srcset="img/ig-6.avif 600w" sizes="(max-width:720px) 43vw, 15vw"><source type="image/webp" srcset="img/ig-6.webp 600w" sizes="(max-width:720px) 43vw, 15vw"><img src="img/ig-6.webp" alt="" loading="lazy"></picture></a>
+    <a href="#" class="js-ig"><picture><source type="image/avif" srcset="img/ig-7.avif 600w" sizes="(max-width:720px) 43vw, 15vw"><source type="image/webp" srcset="img/ig-7.webp 600w" sizes="(max-width:720px) 43vw, 15vw"><img src="img/ig-7.webp" alt="" loading="lazy"></picture></a>
+    <a href="#" class="js-ig"><picture><source type="image/avif" srcset="img/ig-8.avif 600w" sizes="(max-width:720px) 43vw, 15vw"><source type="image/webp" srcset="img/ig-8.webp 600w" sizes="(max-width:720px) 43vw, 15vw"><img src="img/ig-8.webp" alt="" loading="lazy"></picture></a>
+    <a href="#" class="js-ig"><picture><source type="image/avif" srcset="img/ig-9.avif 600w" sizes="(max-width:720px) 43vw, 15vw"><source type="image/webp" srcset="img/ig-9.webp 600w" sizes="(max-width:720px) 43vw, 15vw"><img src="img/ig-9.webp" alt="" loading="lazy"></picture></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 10. FOOTER ============ -->
+<footer class="footer" data-theme="dark">
+  <div class="footer__cta" data-lazybg="footer">
+    <p class="eyebrow eyebrow--light" data-i18n="ft.eyebrow">Te esperamos</p>
+    <h2 class="h1" data-i18n="ft.title">Quédate en Sui.</h2>
+    <a href="#reservar" class="btn btn--light js-book"><span data-i18n="cta.book">Reservar</span> <i class="arrow"></i></a>
+  </div>
+  <div class="footer__grid">
+    <div class="footer__brand">
+      <img src="img/logo-light.webp" alt="SUI casa de diseño">
+      <p data-i18n="ft.tag">Una Colombia desde el diseño.</p>
+    </div>
+    <div>
+      <h4 data-i18n="ft.visit">Visítanos</h4>
+      <p>Cra. 47A # 5-67<br>Patio Bonito, El Poblado<br>Medellín, Colombia</p>
+    </div>
+    <div>
+      <h4 data-i18n="ft.contact">Contacto</h4>
+      <p><a href="#" class="js-wa" data-wa="hotel">WhatsApp</a><br>
+      <a href="mailto:reservas@suihotel.co">reservas@suihotel.co</a><br>
+      <a href="mailto:galerie@suihotel.co">galerie@suihotel.co</a></p>
+    </div>
+    <div>
+      <h4 data-i18n="ft.news">Newsletter</h4>
+      <p data-i18n="ft.newsp">Lanzamientos de la galería y agenda de la casa, una vez al mes.</p>
+      <form class="news" id="news">
+        <input type="email" required placeholder="tu@correo.com" aria-label="Correo">
+        <button class="btn btn--light btn--sm" data-i18n="ft.sub">Suscribirme</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer__legal">
+    <span>© 2026 SUI Hotel de Diseño · INV ZENIT SAS</span>
+    <span>RNT 000000</span>
+    <span><a href="#" data-i18n="ft.privacy">Privacidad</a> · <a href="#" data-i18n="ft.terms">Términos</a></span>
+    <span><a href="#" class="js-ig">Instagram</a> · <a href="https://instagram.com/mediasnueves.mde" target="_blank" rel="noopener">@mediasnueves.mde</a></span>
+  </div>
+</footer>
+
+<!-- ============ FLOATING / FIXED UI ============ -->
+<div class="wa" id="wa">
+  <div class="wa__panel" id="waPanel" role="dialog" aria-label="WhatsApp">
+    <p class="wa__q" data-i18n="wa.q">¿Hotel, Medias Nueves o Eventos?</p>
+    <a href="#" class="wa__opt js-wa" data-wa="hotel" data-i18n="wa.hotel">Hotel</a>
+    <a href="#" class="wa__opt js-wa" data-wa="mn">Medias Nueves</a>
+    <a href="#" class="wa__opt js-wa" data-wa="eventos" data-i18n="wa.events">Eventos</a>
+  </div>
+  <button class="wa__btn" id="waBtn" aria-label="WhatsApp" aria-expanded="false">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.2-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5 0-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.4 5.3 4.7 2 .8 2.7.9 3.7.8.6-.1 1.9-.8 2.2-1.5.2-.7.2-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></svg>
+  </button>
+</div>
+
+<div class="mbar">
+  <div class="mbar__txt"><b>SUI</b> <span data-i18n="mbar.txt">8 suites · El Poblado</span></div>
+  <button class="mbar__wa" id="mbarWa" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.2-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5 0-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.4 5.3 4.7 2 .8 2.7.9 3.7.8.6-.1 1.9-.8 2.2-1.5.2-.7.2-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></svg></button>
+  <a href="#reservar" class="btn btn--light btn--sm js-book" data-i18n="cta.book">Reservar</a>
+</div>
+
+<!-- suite modal -->
+<div class="modal" id="suiteModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__box modal__box--suite" data-lenis-prevent>
+    <button class="modal__close" data-close aria-label="Cerrar">×</button>
+    <div class="sm__gallery">
+      <div class="sm__main" id="smMainWrap"></div>
+      <button class="sm__arw sm__arw--prev" id="smPrev" aria-label="Foto anterior"><i class="arrow"></i></button>
+      <button class="sm__arw sm__arw--next" id="smNext" aria-label="Foto siguiente"><i class="arrow"></i></button>
+      <div class="sm__bar">
+        <span class="sm__count"><b id="smIdx">1</b> / <span id="smTot">5</span></span>
+        <div class="sm__thumbs" id="smThumbs"></div>
+      </div>
+    </div>
+    <div class="sm__info">
+      <div class="sm__top">
+        <p class="eyebrow" id="smNum"></p>
+        <span class="sm__chip" id="smChip"></span>
+      </div>
+      <h3 class="h2" id="smName"></h3>
+      <p class="sm__phrase" id="smPhrase"></p>
+      <ul class="sm__facts" id="smFacts"></ul>
+      <div class="sm__pieces">
+        <div class="sm__ph"><p class="eyebrow" data-i18n="sm.pieces">Piezas de esta suite</p><a href="#tienda" class="sm__shop" data-close-go><span data-i18n="sm.shop">Ver en la galería</span> <i class="arrow"></i></a></div>
+        <div id="smPieces"></div>
+      </div>
+      <div class="sm__book">
+        <button type="button" class="sm__dates" id="smDates"><span><small data-i18n="sm.stay">Tu estadía</small><b id="smStay"></b></span><em data-i18n="sm.change">Cambiar</em></button>
+        <button type="button" class="btn btn--solid sm__go" id="smGo"><span data-i18n="sm.book">Reservar esta suite</span> <i class="arrow"></i></button>
+      </div>
+      <nav class="sm__nav" id="smNav"></nav>
+    </div>
+  </div>
+</div>
+
+<!-- quote modal -->
+<div class="modal" id="quoteModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__box modal__box--form" data-lenis-prevent>
+    <button class="modal__close" data-close aria-label="Cerrar">×</button>
+    <p class="eyebrow" data-i18n="q.eyebrow">Cotizar evento</p>
+    <h3 class="h2" data-i18n="q.title">Cuéntanos tu plan.</h3>
+    <form id="quoteForm" class="qform">
+      <label><span data-i18n="q.name">Nombre</span><input name="name" required></label>
+      <label><span data-i18n="q.email">Correo</span><input name="email" type="email" required></label>
+      <label><span data-i18n="q.type">Tipo</span>
+        <select name="type">
+          <option value="intimo" data-i18n="ev.c1">Eventos íntimos</option>
+          <option value="buyout" data-i18n="ev.c2">Buyout del hotel completo</option>
+          <option value="corporativo" data-i18n="ev.c3">Corporativo y estadía extendida</option>
+        </select>
+      </label>
+      <div class="qform__row">
+        <label><span data-i18n="q.date">Fecha</span><input name="date" type="date"></label>
+        <label><span data-i18n="q.people">Personas</span><input name="people" type="number" min="1" value="10"></label>
+      </div>
+      <label><span data-i18n="q.msg">Mensaje</span><textarea name="msg" rows="3"></textarea></label>
+      <button class="btn btn--solid" type="submit"><span data-i18n="q.send">Enviar por WhatsApp</span> <i class="arrow"></i></button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox__x" aria-label="Cerrar">×</button><figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure></div>
+<div class="picker" id="picker" role="dialog" aria-modal="false" aria-hidden="true"></div>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="app.js?v=48" defer></script>
+<script src="motion.js?v=45" defer></script>
+</body>
+</html>
