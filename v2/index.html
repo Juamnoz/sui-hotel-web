@@ -11,7 +11,7 @@
 <link rel="preload" as="image" type="image/avif" imagesrcset="../img/hero-4-m.avif 1200w, ../img/hero-4.avif 2000w" imagesizes="(max-width:720px) 290vw, 100vw" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/LexendDeca-VariableFont_wght.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/CoreSansA35Light.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -45,16 +45,6 @@
     <p class="hero__sub" data-en="Eight suites, a gallery of Colombian design and an off-hours kitchen, in a quiet house in Patio Bonito.">Ocho suites, una galería de diseño colombiano y una cocina a deshoras, en una casa tranquila de Patio Bonito.</p>
   </div>
 </section>
-
-<!-- reserva: una línea debajo de la foto, no encima -->
-<div class="stay" role="group" aria-label="Reserva">
-  <div class="wrap stay__in">
-    <button type="button" class="stay__f" data-book="in"><span data-en="Check-in">Llegada</span><b data-out="in">—</b></button>
-    <button type="button" class="stay__f" data-book="out"><span data-en="Check-out">Salida</span><b data-out="out">—</b></button>
-    <button type="button" class="stay__f" data-book="guests"><span data-en="Guests">Huéspedes</span><b data-out="guests">2</b></button>
-    <button type="button" class="btn stay__go" id="stayGo" data-en="Book">Reservar</button>
-  </div>
-</div>
 
 <!-- 2. CONCEPTO -->
 <section class="sec cream" id="concepto">
@@ -262,12 +252,13 @@
   </div>
 </footer>
 
-<!-- reserva que acompaña el recorrido (computador) -->
+<!-- reserva que acompaña el recorrido -->
 <div class="dock" id="dock" role="group" aria-label="Reserva">
   <button type="button" data-book="in"><span data-en="Check-in">Llegada</span><b data-out="in">—</b></button>
   <button type="button" data-book="out"><span data-en="Check-out">Salida</span><b data-out="out">—</b></button>
   <button type="button" data-book="guests"><span data-en="Guests">Huéspedes</span><b data-out="guests">2</b></button>
-  <button type="button" class="btn" id="dockGo" data-en="Check availability">Ver disponibilidad</button>
+  <button type="button" class="dock__m" data-book="in"><span data-out="guests">2</span><b data-out="range">—</b></button>
+  <button type="button" class="btn" id="dockGo"><i class="pc" data-en="Check availability">Ver disponibilidad</i><i class="cel" data-en="Book">Reservar</i></button>
 </div>
 
 <!-- WhatsApp -->
@@ -316,6 +307,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>

@@ -135,8 +135,8 @@ function works() {
   ul.innerHTML = SUITES.map((s, i) => { if (type !== 'all' && s.type !== type) return ''; const w = WORKS[s.id]; return `<li class="work">
     ${s.soon ? `<div class="work__soon">${L('Fotos próximamente', 'Photos coming soon')}</div>` : `<button type="button" class="work__open" data-suite="${i}" aria-label="${L('Ver', 'View')} ${num(i)}, ${s.name}"><figure>${pic(`${s.id}-${COVER[s.id]}`, '(max-width:760px) 130vw, (max-width:1100px) 90vw, 46vw', `${num(i)}, ${s.name}`)}</figure></button>`}
     <h3>${num(i)}</h3><p class="work__name">${s.name}</p>
-    <p class="work__d">${w ? `${w.work} · ${w.artist}` : L('Obra y artista por confirmar', 'Work and artist to be confirmed')}<br>${s.soon ? L('Cama por confirmar', 'Bed to be confirmed') : bed(s)} · ${L(`Hasta&nbsp;${s.facts.guests}&nbsp;personas`, `Up&nbsp;to&nbsp;${s.facts.guests}&nbsp;guests`)}${w?.m2 ? ` · ${w.m2}&nbsp;m²` : ''}</p>
-    ${s.soon ? '' : `<div class="work__go"><button type="button" class="btn btn--s" data-book data-for="${s.name}">${L('Reservar', 'Book')}</button><button type="button" class="link" data-suite="${i}">${L('Ver suite', 'View suite')}</button></div>`}</li>`; }).join('');
+    <p class="work__d">${w ? `${w.work} · ${w.artist}` : L('Obra y artista por confirmar', 'Work and artist to be confirmed')}<br>${s.soon ? L('Cama por confirmar', 'Bed to be confirmed') : bed(s)} · ${L(`Hasta&nbsp;${s.facts.guests}&nbsp;personas`, `Up&nbsp;to&nbsp;${s.facts.guests}&nbsp;guests`)} · ${w?.m2 ? `${w.m2}&nbsp;m²` : L('m²&nbsp;por&nbsp;confirmar', 'm²&nbsp;to&nbsp;be&nbsp;confirmed')}</p>
+    ${s.soon ? '' : `<div class="work__go"><button type="button" class="btn btn--s" data-book data-for="${s.name}">${L('Reservar esta suite', 'Book this suite')}</button><button type="button" class="link" data-suite="${i}" data-pz>${L('Piezas de esta suite', 'Pieces in this suite')}&nbsp;→</button></div>`}</li>`; }).join('');
   ul.scrollLeft = 0; worksAt();
 }
 const step = () => { const [a, b] = $('#works').children; return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth; };
@@ -192,6 +192,8 @@ const people = () => `${B.guests} ${B.guests === 1 ? L('huésped', 'guest') : L(
 function sync() {
   const put = (k, v) => $$(`[data-out=${k}]`).forEach((e) => { e.textContent = v; });
   put('in', fmt(B.in)); put('out', fmt(B.out)); put('guests', people());
+  const sh = (d) => (d ? new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short' }).format(d).replace(/[.]/g, '').replace(' de ', ' ') : '—');
+  put('range', `${sh(B.in)} – ${sh(B.out)}`);
 }
 function month(m) {
   const n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), lead = (m.getDay() + 6) % 7;
@@ -250,7 +252,11 @@ addEventListener('resize', () => { if ($('#book').open) drawBook(); });
 $('#book').addEventListener('close', () => { if (!B.out) { B.out = day(B.in, 1); B.step = 'in'; } sync(); });
 
 /* ---------- ficha de suite ---------- */
-function openRoom(i) {
+// si la información es más alta que la pantalla, baja con la página hasta mostrar su final y ahí se queda
+const stick = () => { const e = $('.room__stick'); if (!e) return 0; const top = Math.min(88, innerHeight - e.offsetHeight - 24); e.style.top = `${top}px`; return top; };
+addEventListener('resize', stick);
+const tbc = () => L('Por confirmar', 'To be confirmed');
+function openRoom(i, pz) {
   const s = SUITES[i], c = COVER[s.id], order = [c, ...[1, 2, 3, 4, 5].filter((n) => n !== c)];
   const ok = SUITES.map((x, n) => (x.soon ? -1 : n)).filter((n) => n >= 0), at = ok.indexOf(i), prev = ok[(at - 1 + ok.length) % ok.length], next = ok[(at + 1) % ok.length];
   $('#roomIn').innerHTML = `<button type="button" class="x" data-close aria-label="${L('Cerrar', 'Close')}"></button>
@@ -259,12 +265,12 @@ function openRoom(i) {
     ${pagerHTML()}
     <div class="room__info"><div class="room__stick">
       <p class="label">Suites</p><h2>${num(i)}</h2><p class="room__name">${s.name}</p><p class="body">${t(s.phrase)}</p>
-      <ul class="facts"><li><span>${L('Tipo', 'Type')}</span>${t(TYPE[s.type])}</li><li><span>${L('Cama', 'Bed')}</span>${t(s.facts.bed)}</li><li><span>${L('Huéspedes', 'Guests')}</span>${s.facts.guests}</li><li><span>${L('Baño', 'Bathroom')}</span>${L('Privado', 'Private')}</li></ul>
+      <ul class="facts"><li><span>${L('Obra', 'Work')}</span>${WORKS[s.id]?.work || tbc()}</li><li><span>${L('Artista', 'Artist')}</span>${WORKS[s.id]?.artist || tbc()}</li><li><span>${L('Cama', 'Bed')}</span>${t(s.facts.bed)}</li><li><span>${L('Personas', 'Guests')}</span>${L('Hasta', 'Up to')} ${s.facts.guests}</li><li><span>${L('Área', 'Size')}</span>${WORKS[s.id]?.m2 ? `${WORKS[s.id].m2} m²` : tbc()}</li><li><span>${L('Tipo', 'Type')}</span>${t(TYPE[s.type])}</li><li><span>${L('Baño', 'Bathroom')}</span>${L('Privado', 'Private')}</li></ul>
       <div class="room__go"><button type="button" class="btn" data-book data-for="${s.name}">${L('Reservar esta suite', 'Book this suite')}</button></div>
       <div class="room__pz"><p class="label">${L('Piezas de esta suite', 'Pieces in this suite')}</p><ul>${s.pieces.map((k) => `<li>${pic(PIECES[k].img, '120px')}${t(PIECES[k])}</li>`).join('')}</ul></div>
       <nav class="room__nav" aria-label="${L('Otras suites', 'Other suites')}"><button type="button" data-suite="${prev}"><span>${L('Anterior', 'Previous')}</span>${num(prev)}, ${SUITES[prev].name}</button><button type="button" data-suite="${next}"><span>${L('Siguiente', 'Next')}</span>${num(next)}, ${SUITES[next].name}</button></nav>
     </div></div></div>`;
-  const d = $('#room'); show(d); d.scrollTop = 0; gallery = { root: d, items: order.map((n) => [`${s.id}-${n}`, `${num(i)}, ${s.name}`]) }; pager(d);
+  const d = $('#room'); show(d); d.scrollTop = 0; stick(); if (pz) innerWidth > 760 ? d.scrollTop = 88 - Math.min(88, stick()) : $('.room__pz').scrollIntoView({ block: 'center', behavior: 'instant' }); gallery = { root: d, items: order.map((n) => [`${s.id}-${n}`, `${num(i)}, ${s.name}`]) }; pager(d);
 }
 
 // paginación de fotos: se lee del deslizamiento, así dedo y flechas dicen lo mismo
@@ -332,7 +338,7 @@ document.addEventListener('click', (e) => {
   if ((b = hit('#menu a'))) return $('#menu').close();
   if ((b = hit('[data-book]'))) return openBook(b.dataset.book, b.dataset.for);
   if ((b = hit('[data-full]'))) { if (b.dataset.gal) gallery = GAL[b.dataset.gal](); $('#full').k = +b.dataset.full; return openFull(+b.dataset.full); }
-  if ((b = hit('[data-suite]'))) return openRoom(+b.dataset.suite);
+  if ((b = hit('[data-suite]'))) return openRoom(+b.dataset.suite, 'pz' in b.dataset);
   if ((b = hit('[data-wa]'))) return openWA(t(MSG[b.dataset.wa]));
   if ((b = hit('[data-piece]'))) return openWA(L(`Hola Sui Galerie, me interesa la pieza: ${b.dataset.piece}.`, `Hi Sui Galerie, I’m interested in: ${b.dataset.piece}.`));
   if ((b = hit('[data-event]'))) return openWA(L(`Hola Sui, quiero reservar un cupo para: ${b.dataset.event}.`, `Hi Sui, I’d like to save a spot for: ${b.dataset.event}.`));
@@ -345,7 +351,6 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !wa.hidden) { waOpen(false); $('#waBtn').focus(); } });
 $('#burger').addEventListener('click', () => show($('#menu')));
-$('#stayGo').addEventListener('click', goCloudbeds);
 $('#dockGo').addEventListener('click', goCloudbeds);
 $('#news').addEventListener('submit', (e) => { e.preventDefault(); toast(L('El newsletter aún no está conectado', 'The newsletter is not connected yet')); });
 $('#quoteForm').addEventListener('submit', (e) => {
@@ -399,13 +404,17 @@ if ('IntersectionObserver' in window) {
   const tone = () => {
     hio?.disconnect(); const y = Math.round(header.offsetHeight / 2);
     hio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) header.dataset.tone = TONES.find((c) => e.target.classList.contains(c)) || 'paper'; }), { rootMargin: `-${y}px 0px -${innerHeight - y - 1}px 0px` });
-    $$('.hero,.stay,.sec,.foot').forEach((e) => hio.observe(e));
+    $$('.hero,.sec,.foot').forEach((e) => hio.observe(e));
   };
   tone(); addEventListener('resize', tone);
   // la reserva acompaña el recorrido: transparente sobre la portada, oscura al bajar, y se retira en el pie
   new IntersectionObserver(([e]) => { $('#dock').classList.toggle('on', !e.isIntersecting); }).observe($('.foot'));
-  const dark = () => $('#dock').classList.toggle('dark', scrollY > 80);
-  dark(); addEventListener('scroll', dark, { passive: true });
+  const hero = $('.hero'), text = $('.hero__text .label');
+  const dark = () => {
+    $('#dock').classList.toggle('dark', scrollY > 80 || hero.getBoundingClientRect().bottom < innerHeight - 10);
+    header.classList.toggle('solid', text.getBoundingClientRect().top < header.offsetHeight + 8); // el título no se cruza con el logo
+  };
+  dark(); addEventListener('scroll', dark, { passive: true }); addEventListener('resize', dark);
 }
 
 let saved; try { saved = localStorage.getItem('sui-lang'); } catch (e) {}
