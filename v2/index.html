@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>SUI · Hotel de Diseño · El Poblado, Medellín</title>
+<meta name="description" content="Ocho suites, una galería de diseño colombiano y una cocina a deshoras, en una casa tranquila de Patio Bonito, El Poblado, Medellín.">
+<meta name="theme-color" content="#1C1E1C">
+<link rel="icon" type="image/png" href="../img/symbol-dark.png">
+<link rel="preload" as="image" type="image/avif" imagesrcset="../img/hero-4-m.avif 1200w, ../img/hero-4.avif 2000w" imagesizes="(max-width:720px) 290vw, 100vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/LexendDeca-VariableFont_wght.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/CoreSansA35Light.woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=1">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a href="#inicio" class="header__logo" aria-label="SUI Hotel de Diseño"><img src="../img/logo-light.webp" alt=""></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#suites">Suites</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#medias-nueves">Medias Nueves</a>
+      <a href="#eventos" data-en="Events">Eventos</a>
+      <a href="#barrio" data-en="Neighborhood">El barrio</a>
+    </nav>
+    <div class="header__side">
+      <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <button type="button" class="header__book" data-book data-en="Book">Reservar</button>
+      <button type="button" class="burger" id="burger" aria-label="Menú"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. PORTADA: una foto y el mensaje -->
+<section class="hero" id="inicio">
+  <div class="hero__photo"><picture><source type="image/avif" srcset="../img/hero-4-m.avif 1200w, ../img/hero-4.avif 2000w" sizes="(max-width:720px) 290vw, 100vw"><source type="image/webp" srcset="../img/hero-4-m.webp 1200w, ../img/hero-4.webp 2000w" sizes="(max-width:720px) 290vw, 100vw"><img src="../img/hero-4.webp" alt="" fetchpriority="high" decoding="async"></picture></div>
+  <div class="wrap hero__text">
+    <p class="label" data-en="Design hotel · El Poblado, Medellín">Hotel de diseño · El Poblado, Medellín</p>
+    <h1 data-en="The Colombia that cannot be copied.">La Colombia que no se puede copiar.</h1>
+    <p class="hero__sub" data-en="Eight suites, a gallery of Colombian design and an off-hours kitchen, in a quiet house in Patio Bonito.">Ocho suites, una galería de diseño colombiano y una cocina a deshoras, en una casa tranquila de Patio Bonito.</p>
+  </div>
+</section>
+
+<!-- reserva: una línea debajo de la foto, no encima -->
+<div class="stay" role="group" aria-label="Reserva">
+  <div class="wrap stay__in">
+    <button type="button" class="stay__f" data-book="in"><span data-en="Check-in">Llegada</span><b data-out="in">—</b></button>
+    <button type="button" class="stay__f" data-book="out"><span data-en="Check-out">Salida</span><b data-out="out">—</b></button>
+    <button type="button" class="stay__f" data-book="guests"><span data-en="Guests">Huéspedes</span><b data-out="guests">2</b></button>
+    <button type="button" class="link stay__go" id="stayGo" data-en="Check availability">Ver disponibilidad</button>
+  </div>
+</div>
+
+<!-- 2. CONCEPTO -->
+<section class="sec bone" id="concepto">
+  <div class="wrap grid">
+    <div class="concept__text">
+      <p class="label">Sui generis</p>
+      <h2 data-en="A country never fits on a postcard.">Un país nunca cabe en una postal.</h2>
+      <p class="body" data-en="It lives in a hand-woven fiber, in a coffee prepared like a ritual, in the details almost no one notices. Sui is a design hotel made to reveal them: each space reinterprets what makes Colombia unique.">Vive en una fibra tejida a mano, en un café preparado como un ritual, en los detalles que casi nadie mira. Sui es un hotel de diseño hecho para revelarlos: cada espacio reinterpreta lo que hace única a Colombia.</p>
+      <p class="lead" data-en="True luxury is discovering what was always there.">El verdadero lujo es descubrir lo que siempre estuvo ahí.</p>
+      <a href="#suites" class="link" data-en="See the suites">Conocer las suites</a>
+    </div>
+    <figure class="concept__photo fade"><picture><source type="image/avif" srcset="../img/concept-chinchorro.avif 933w" sizes="(max-width:900px) 92vw, 48vw"><source type="image/webp" srcset="../img/concept-chinchorro.webp 933w" sizes="(max-width:900px) 92vw, 48vw"><img src="../img/concept-chinchorro.webp" alt="Chinchorro rojo colgado en la escalera de Sui" loading="lazy" decoding="async"></picture>
+      <figcaption data-en="Süi: hammock, in the Wayuunaiki language.">Süi: chinchorro, hamaca en wayuunaiki.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 3. SUITES: colección numerada -->
+<section class="sec" id="suites">
+  <div class="wrap">
+    <header class="head">
+      <div><p class="label">Suites</p>
+      <h2 data-en="Eight suites, eight works.">Ocho suites, ocho obras.</h2></div>
+      <p class="body" data-en="Each suite is a one-off, numbered like an art edition: from 1/1 to 1/8. Here you don’t sleep in a room, you inhabit a work, with noble materials, handmade pieces and light that comes in slowly.">Cada suite es una pieza única, numerada como una edición de arte: de 1/1 a 1/8. Aquí no se duerme en una habitación, se habita una obra, con materiales nobles, piezas hechas a mano y luz que entra despacio.</p>
+    </header>
+    <ol class="works" id="works"></ol>
+    <ul class="amen">
+      <li data-en="Piel de Semilla bath products, organic and made in Colombia">Productos de baño de Piel de Semilla, orgánicos y hechos en Colombia</li>
+      <li data-en="Minibar with local, artisanal and healthy products">Minibar de productos locales, artesanales y saludables</li>
+      <li data-en="High-speed wifi · TV with Netflix">Wifi de alta velocidad · TV con Netflix</li>
+      <li data-en="Instant hot water · Housekeeping">Agua caliente instantánea · Housekeeping</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. GALERIE -->
+<section class="sec ink" id="galerie">
+  <div class="wrap">
+    <header class="head">
+      <div><p class="label">Sui / Galerie</p>
+      <h2 data-en="The heart of the house.">El corazón de la casa.</h2></div>
+      <div><p class="body" data-en="Colombian design, craft and art that don’t stay on the wall. Many of the pieces you see and use at Sui, from the furniture to the tableware, are made by local creators. And you can take them home.">Diseño, artesanía y arte colombiano que no se quedan en la pared. Muchas piezas que ves y usas en Sui, del mobiliario a la vajilla, están hechas por creadores locales. Y puedes llevártelas.</p>
+      <a href="#tienda" class="link" data-en="See the pieces">Ver las piezas</a></div>
+    </header>
+    <figure class="wide fade"><picture><source type="image/avif" srcset="../img/gal-cover-m.avif 1200w, ../img/gal-cover.avif 2000w" sizes="(max-width:720px) 120vw, 92vw"><source type="image/webp" srcset="../img/gal-cover-m.webp 1200w, ../img/gal-cover.webp 2000w" sizes="(max-width:720px) 120vw, 92vw"><img src="../img/gal-cover.webp" alt="Mesa de la galería con libros y piezas de diseño" loading="lazy" decoding="async"></picture></figure>
+
+    <div class="grid brand">
+      <figure class="brand__photo fade"><picture><source type="image/avif" srcset="../img/art-6.avif 800w" sizes="(max-width:900px) 92vw, 48vw"><source type="image/webp" srcset="../img/art-6.webp 800w" sizes="(max-width:900px) 92vw, 48vw"><img src="../img/art-6.webp" alt="Trabajo a mano en el taller" loading="lazy" decoding="async"></picture></figure>
+      <div class="brand__text">
+        <p class="label" data-en="Featured brand">Marca destacada</p>
+        <h3 class="big">Taller Sostenibilismo</h3>
+        <p class="body" data-en="A Medellín studio that works with reclaimed material, where craft and time matter as much as the finished object.">Un taller de Medellín que trabaja con material recuperado, donde el oficio y el tiempo valen tanto como el objeto terminado.</p>
+        <a href="#tienda" class="link" data-en="See the collection">Ver la colección</a>
+      </div>
+    </div>
+
+    <div class="block" id="tienda">
+      <header class="head">
+        <div><p class="label" data-en="New at Galerie">Nuevo en Galerie</p>
+        <h3 class="big" data-en="Just arrived.">Recién llegado.</h3></div>
+        <p class="body" data-en="New pieces from the creators we work with. Some are short editions: when they’re gone, they’re gone.">Piezas nuevas de los creadores con los que trabajamos. Algunas son ediciones cortas: cuando se van, se van.</p>
+      </header>
+      <ul class="pieces" id="pieces"></ul>
+      <p class="note" data-en="Shipping across Colombia or pick up at the hotel.">Envíos a toda Colombia o recoge en el hotel.</p>
+    </div>
+
+    <div class="block grid" id="agenda">
+      <div class="agenda__text">
+        <p class="label">Agenda</p>
+        <h3 class="big" data-en="Come by the house.">Pasa por la casa.</h3>
+        <p class="body" data-en="Launches, markets, listening sessions and talks with the people who make Colombian design. Small groups, the way we like it.">Lanzamientos, mercados, listening sessions y charlas con quienes hacen el diseño colombiano. Cupos pequeños, como nos gusta.</p>
+      </div>
+      <ul class="agenda" id="agendaList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MEDIAS NUEVES -->
+<section class="sec bone" id="medias-nueves">
+  <div class="wrap">
+    <div class="grid mn">
+      <figure class="mn__photo fade"><picture><source type="image/avif" srcset="../img/mn-mesa.avif 1200w" sizes="(max-width:900px) 92vw, 48vw"><source type="image/webp" srcset="../img/mn-mesa.webp 1200w" sizes="(max-width:900px) 92vw, 48vw"><img src="../img/mn-mesa.webp" alt="Mesa servida en Medias Nueves" loading="lazy" decoding="async"></picture></figure>
+      <div class="mn__text">
+        <p class="label" data-en="Medias Nueves · Off-hours kitchen">Medias Nueves · Cocina a deshoras</p>
+        <h2 data-en="Hidden flavors, at any hour.">Sabores escondidos, a la hora que sea.</h2>
+        <p class="body" data-en="A café that celebrates Colombian cooking with a modern eye. Tinto de caspete, church empanadas, mote arepas, bolis and raspado: what’s ours, made by hand. And yes, what doesn’t kill you, fattens you.">Un café que celebra la cocina colombiana con mirada moderna. Tinto de caspete, empanada de iglesia, arepa de mote, bolis y raspado: lo nuestro, hecho con las manos. Y sí, lo que no mata engorda.</p>
+        <p class="note">Cra. 47A # 5-67, Patio Bonito</p>
+        <div class="links"><button type="button" class="link" data-wa="mn" data-en="Book a table">Reservar mesa</button>
+        <a class="link link--soft" href="https://instagram.com/mediasnueves.mde" target="_blank" rel="noopener">@mediasnueves.mde</a></div>
+      </div>
+    </div>
+    <ul class="dishes" id="dishes"></ul>
+  </div>
+</section>
+
+<!-- 6. EVENTOS -->
+<section class="sec" id="eventos">
+  <div class="wrap">
+    <header class="head">
+      <div><p class="label" data-en="Events">Eventos</p>
+      <h2 data-en="The house is yours.">La casa es tuya.</h2></div>
+      <p class="body" data-en="For small gatherings, surrounded by design and good food.">Para reunirse en pequeño, con diseño alrededor y buena mesa.</p>
+    </header>
+    <ul class="events">
+      <li><figure class="fade"><picture><source type="image/avif" srcset="../img/ev-mesa-m.avif 1200w, ../img/ev-mesa.avif 1600w" sizes="(max-width:720px) 120vw, 46vw"><source type="image/webp" srcset="../img/ev-mesa-m.webp 1200w, ../img/ev-mesa.webp 1600w" sizes="(max-width:720px) 120vw, 46vw"><img src="../img/ev-mesa.webp" alt="Mesa larga en la sala común" loading="lazy" decoding="async"></picture></figure>
+        <h3 data-en="Intimate events">Eventos íntimos</h3>
+        <p data-en="Launches, dinners, sessions and meetings in the gallery or the restaurant. On a human scale.">Lanzamientos, cenas, sesiones y reuniones en la galería o el restaurante. A escala humana.</p>
+        <button type="button" class="link" data-quote="intimo" data-en="Get a quote">Cotizar</button></li>
+      <li><figure class="fade"><picture><source type="image/avif" srcset="../img/ev-buyout-m.avif 1200w, ../img/ev-buyout.avif 1600w" sizes="(max-width:720px) 120vw, 46vw"><source type="image/webp" srcset="../img/ev-buyout-m.webp 1200w, ../img/ev-buyout.webp 1600w" sizes="(max-width:720px) 120vw, 46vw"><img src="../img/ev-buyout.webp" alt="Recepción con chinchorro y patio" loading="lazy" decoding="async"></picture></figure>
+        <h3>Sui Buyout</h3>
+        <p data-en="All 8 suites, the gallery and the kitchen just for your group, up to 18 people. For retreats, celebrations or teams.">Las 8 suites, la galería y la cocina solo para tu grupo, hasta 18 personas. Para retiros, celebraciones o equipos.</p>
+        <button type="button" class="link" data-quote="buyout" data-en="Get a quote">Cotizar</button></li>
+      <li><figure class="fade"><picture><source type="image/avif" srcset="../img/footer.avif 1026w" sizes="(max-width:760px) 92vw, 30vw"><source type="image/webp" srcset="../img/footer.webp 1026w" sizes="(max-width:760px) 92vw, 30vw"><img src="../img/footer.webp" alt="Escalera de la casa con baranda tejida y chinchorro" loading="lazy" decoding="async"></picture></figure>
+        <h3 data-en="Corporate">Corporativo</h3>
+        <p data-en="Fixed weekday rates and stays of 7 to 30 nights for those who come to work in Medellín.">Tarifa fija entre semana y estadías de 7 a 30 noches para quienes vienen a trabajar a Medellín.</p>
+        <button type="button" class="link" data-quote="corporativo" data-en="Get a quote">Cotizar</button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. RESEÑAS -->
+<section class="sec bone" id="resenas">
+  <div class="wrap">
+    <header class="head">
+      <div><p class="label" data-en="Reviews">Reseñas</p>
+      <h2 data-en="What those who stayed say.">Lo que dicen quienes se quedaron.</h2></div>
+      <a class="link head__end" href="https://www.google.com/maps/search/SUI+Hotel+de+Dise%C3%B1o+Medell%C3%ADn" target="_blank" rel="noopener" data-en="See all on Google">Ver todas en Google</a>
+    </header>
+    <ul class="quotes" id="quotes"></ul>
+  </div>
+</section>
+
+<!-- 8. EL BARRIO -->
+<section class="sec" id="barrio">
+  <div class="wrap">
+    <header class="head"><div><p class="label" data-en="The neighborhood">El barrio</p>
+      <h2 data-en="Medellín, up close.">Medellín, de cerca.</h2></div></header>
+    <figure class="wide fade"><picture><source type="image/avif" srcset="../img/br-calle-m.avif 1200w, ../img/br-calle.avif 2000w" sizes="(max-width:720px) 120vw, 92vw"><source type="image/webp" srcset="../img/br-calle-m.webp 1200w, ../img/br-calle.webp 2000w" sizes="(max-width:720px) 120vw, 92vw"><img src="../img/br-calle.webp" alt="Fachada de Sui en una calle arborizada de Patio Bonito" loading="lazy" decoding="async"></picture></figure>
+    <ul class="places">
+      <li><h3>Medellín</h3><p data-en="A city among mountains, with spring weather all year and a lively scene of design, food and music.">Una ciudad entre montañas, con clima de primavera todo el año y una escena viva de diseño, cocina y música.</p></li>
+      <li><h3>El Poblado</h3><p data-en="The liveliest area for those arriving: cafés, restaurants, design shops and parks, with Parque del Poblado, Lleras and Provenza close by.">El barrio más vivo para quien llega: cafés, restaurantes, tiendas de diseño y parques, con el Parque del Poblado, el Lleras y Provenza a la mano.</p></li>
+      <li><h3>Patio Bonito</h3><p data-en="Within El Poblado, a leafy residential street. Silence to rest, everything a few minutes’ walk away.">Dentro de El Poblado, una calle residencial y arborizada. Silencio para descansar, todo a pocos minutos caminando.</p></li>
+    </ul>
+    <div class="grid near">
+      <div class="near__map"><iframe title="Mapa de Sui" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Cra.+47A+%23+5-67,+Patio+Bonito,+El+Poblado,+Medell%C3%ADn&amp;z=15&amp;output=embed"></iframe></div>
+      <div class="near__list">
+        <p class="label" data-en="On foot from Sui">A pie desde Sui</p>
+        <div class="tabs" id="tabs" role="group" aria-label="Filtro">
+          <button type="button" data-cat="all" aria-pressed="true" data-en="All">Todo</button>
+          <button type="button" data-cat="cafe" aria-pressed="false" data-en="Coffee">Café</button>
+          <button type="button" data-cat="comer" aria-pressed="false" data-en="Eat">Comer</button>
+          <button type="button" data-cat="diseno" aria-pressed="false" data-en="Design">Diseño</button>
+          <button type="button" data-cat="verde" aria-pressed="false" data-en="Green">Verde</button>
+        </div>
+        <ul class="spots" id="spots"></ul>
+        <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cra.+47A+%23+5-67,+Medell%C3%ADn" data-en="Get directions">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. INSTAGRAM -->
+<section class="sec bone" id="instagram">
+  <div class="wrap">
+    <header class="head"><h2 data-en="What happens in the house.">Lo que pasa en la casa.</h2>
+      <button type="button" class="link head__end" data-ig data-en="Follow on Instagram">Seguir en Instagram</button></header>
+    <ul class="ig">
+      <li><picture><source type="image/avif" srcset="../img/ig-1.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-1.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-1.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-2.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-2.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-2.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-3.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-3.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-3.webp" alt="" loading="lazy" decoding="async"></picture></li>
+      <li><picture><source type="image/avif" srcset="../img/ig-5.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-5.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-5.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-6.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-6.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-6.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-7.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-7.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-7.webp" alt="" loading="lazy" decoding="async"></picture></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot ink">
+  <div class="wrap">
+    <div class="foot__top">
+      <div><img class="foot__logo" src="../img/logo-light.webp" alt="SUI Hotel de Diseño" loading="lazy"><p class="lead" data-en="A Colombia through design.">Una Colombia desde el diseño.</p></div>
+      <div><p class="label" data-en="Contact">Contacto</p>
+        <p>Carrera 47A # 5-67, Patio Bonito<br>El Poblado, Medellín</p>
+        <p><a href="mailto:recepcion@suiposadaboutique.com">recepcion@suiposadaboutique.com</a></p>
+        <p><button type="button" class="plain" data-wa="hotel">WhatsApp +57 311 324 1349</button></p></div>
+      <div><p class="label">Newsletter</p>
+        <p data-en="Gallery agenda, launches and news from the house, without filling your inbox.">Agenda de la galería, lanzamientos y noticias de la casa, sin llenarte el correo.</p>
+        <form class="news" id="news"><input type="email" required placeholder="tu@correo.com" aria-label="Correo"><button data-en="Subscribe">Suscribirme</button></form></div>
+    </div>
+    <div class="foot__legal">
+      <p>© 2026 SUI Hotel de Diseño · INV ZENIT SAS · NIT 901310636-2</p>
+      <p data-en="Sui rejects the sexual exploitation of children and adolescents and reports it to the authorities.">Sui rechaza la explotación sexual de niños, niñas y adolescentes y la denuncia ante las autoridades.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp -->
+<div class="wa">
+  <div class="wa__menu" id="waMenu" hidden>
+    <button type="button" data-wa="hotel">Hotel</button>
+    <button type="button" data-wa="mn">Medias Nueves</button>
+    <button type="button" data-wa="eventos" data-en="Events">Eventos</button>
+  </div>
+  <button type="button" class="wa__btn" id="waBtn" aria-label="WhatsApp" aria-expanded="false" aria-controls="waMenu"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.2-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5 0-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.4 5.3 4.7 2 .8 2.7.9 3.7.8.6-.1 1.9-.8 2.2-1.5.2-.7.2-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></svg></button>
+</div>
+
+<!-- menú del celular -->
+<dialog class="menu ink" id="menu" aria-label="Menú">
+  <button type="button" class="x" data-close aria-label="Cerrar"></button>
+  <nav>
+    <a href="#suites">Suites</a><a href="#galerie">Galerie</a><a href="#medias-nueves">Medias Nueves</a>
+    <a href="#eventos" data-en="Events">Eventos</a><a href="#barrio" data-en="Neighborhood">El barrio</a>
+  </nav>
+  <p class="note">Patio Bonito · El Poblado · Medellín</p>
+</dialog>
+
+<!-- reserva -->
+<dialog class="panel" id="book" aria-label="Reserva"><div id="bookIn"></div></dialog>
+
+<!-- suite -->
+<dialog class="room" id="room" aria-label="Suite"><div id="roomIn"></div></dialog>
+
+<!-- cotizar evento -->
+<dialog class="panel" id="quote" aria-label="Cotizar evento">
+  <button type="button" class="x" data-close aria-label="Cerrar"></button>
+  <p class="label" data-en="Event quote">Cotizar evento</p>
+  <h3 class="big" data-en="Tell us your plan.">Cuéntanos tu plan.</h3>
+  <form id="quoteForm" class="form">
+    <label><span data-en="Name">Nombre</span><input name="name" autocomplete="name" required></label>
+    <label><span data-en="Email">Correo</span><input name="email" type="email" autocomplete="email" required></label>
+    <label class="full"><span data-en="Type">Tipo</span><select name="type"><option value="intimo" data-en="Intimate events">Eventos íntimos</option><option value="buyout">Sui Buyout</option><option value="corporativo" data-en="Corporate">Corporativo</option></select></label>
+    <label><span data-en="Date">Fecha</span><input name="date" type="date"></label>
+    <label><span data-en="People">Personas</span><input name="people" type="number" min="1" value="10"></label>
+    <label class="full"><span data-en="Message">Mensaje</span><textarea name="msg" rows="3"></textarea></label>
+    <button class="btn full" data-en="Send via WhatsApp">Enviar por WhatsApp</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
