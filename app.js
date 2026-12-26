@@ -17,7 +17,7 @@ const best = (n, px) => `img/${n}${IM[n] && IM[n][1] && px <= 1250 ? '-m' : ''}.
 
 /* ---------- Datos por conectar (los pone Sui) ---------- */
 const CONFIG = {
-  whatsapp: '',          // ej. '573001234567' — vacío = modo demo (muestra el mensaje)
+  whatsapp: '573113241349', // línea del hotel; vacío = modo demo (muestra el mensaje)
   cloudbeds: 'I0ZuHX',   // código del motor de Cloudbeds de Sui (hotels.cloudbeds.com/reservation/I0ZuHX)
   instagram: ''          // ej. 'https://instagram.com/...'
 };
