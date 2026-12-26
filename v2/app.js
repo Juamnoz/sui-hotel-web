@@ -64,8 +64,11 @@ const AGENDA = [
 
 const DISHES = [
   { img: 'mn-plato1', name: { es: 'Costilla & mote', en: 'Ribs & mote' }, desc: { es: 'Costilla glaseada, ensalada fresca y su consomé.', en: 'Glazed ribs, fresh salad and broth.' } },
+  { img: 'mn-chef', name: { es: 'La cocina', en: 'The kitchen' }, desc: { es: 'Cocina colombiana, hecha con las manos.', en: 'Colombian cooking, made by hand.' } },
   { img: 'mn-plato2', name: { es: 'Bowl de frutas', en: 'Fruit bowl' }, desc: { es: 'Frutas de temporada, granola y miel de caña.', en: 'Seasonal fruit, granola and cane honey.' } },
+  { img: 'mn-terraza', wide: true, name: { es: 'La terraza', en: 'The terrace' }, desc: { es: 'Luz de tarde y granito.', en: 'Afternoon light and granite.' } },
   { img: 'mn-plato3', name: { es: 'Desayuno paisa', en: 'Paisa breakfast' }, desc: { es: 'Chicharrón, huevo, arepa y hogao.', en: 'Pork belly, egg, arepa and hogao.' } },
+  { img: 'mn-coctel', name: { es: 'La barra', en: 'The bar' }, desc: { es: 'Cocteles de la casa.', en: 'House cocktails.' } },
   { img: 'mn-cafe', name: { es: 'Tinto de caspete', en: 'Caspete coffee' }, desc: { es: 'Café colombiano servido en barro, como en el pueblo.', en: 'Colombian coffee served in clay, small-town style.' } }
 ];
 
@@ -120,7 +123,7 @@ function render() {
     <h4>${t(p.name)}</h4><p>${p.author}, ${p.origin}<br>${t(p.tech)}<br>${p.stock === 1 ? L('Pieza única', 'One of a kind') : L(`Quedan ${p.stock}`, `${p.stock} left`)}</p>
     <div class="pieces__row"><span>${p.price}</span><button type="button" class="link link--soft" data-piece="${t(p.name)}">${L('Lo quiero', 'I want it')}</button></div></li>`).join('');
   $('#agendaList').innerHTML = AGENDA.map((a) => `<li><time>${a.d} ${t(a.m).toLowerCase()}</time><div><h4>${t(a.title)}</h4><p>${t(a.info)}</p></div><button type="button" class="btn btn--line btn--s" data-event="${t(a.title)}">${L('Reservar cupo', 'Save a spot')}</button></li>`).join('');
-  $('#dishes').innerHTML = DISHES.map((d) => `<li><figure class="fade">${pic(d.img, '(max-width:760px) 46vw, 23vw', t(d.name))}</figure><h4>${t(d.name)}</h4><p>${t(d.desc)}</p></li>`).join('');
+  $('#dishes').innerHTML = DISHES.map((d) => `<li${d.wide ? ' class="wide"' : ''}><figure>${pic(d.img, d.wide ? '(max-width:760px) 110vw, 46vw' : '(max-width:760px) 70vw, 26vw', t(d.name))}</figure><h4>${t(d.name)}</h4><p>${t(d.desc)}</p></li>`).join(''); dishAt();
   $('#quotes').innerHTML = REVIEWS.slice(0, 3).map((r) => `<li><blockquote>${t(r.q)}</blockquote><p class="note">${r.who}, ${r.from} · ${L('Texto de ejemplo', 'Sample text')}</p></li>`).join('');
   $('#cGal').innerHTML = `<ul data-photos id="cPhotos">${CONCEPT.map(([n, c], k) => `<li><button type="button" class="zoom" data-gal="concept" data-full="${k}" aria-label="${L('Ver en pantalla completa', 'View full screen')}: ${t(c)}">${pic(n, '(max-width:760px) 92vw, 46vw', t(c))}</button><p class="cap">${t(c)}</p></li>`).join('')}</ul>${pagerHTML()}`;
   pager($('#cGal'));
@@ -149,14 +152,21 @@ function worksAt() {
 }
 { let wait = false; const go = () => { if (!wait) { wait = true; requestAnimationFrame(() => { wait = false; worksAt(); }); } };
   $('#works').addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); }
+// medias nueves: fila de platos y momentos, y el video de la calle solo mientras se ve
+function dishAt() { const u = $('#dishes'); $('[data-dish="-1"]').disabled = u.scrollLeft < 4; $('[data-dish="1"]').disabled = u.scrollLeft >= u.scrollWidth - u.clientWidth - 4; }
+$('#dishes').addEventListener('scroll', dishAt, { passive: true }); addEventListener('resize', dishAt);
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  const v = $('#mnVideo'); v.muted = true;
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.src ||= v.dataset.src; v.play().catch(() => {}); } else v.pause(); }, { rootMargin: '150px 0px' }).observe(v);
+}
 // las fotos de las filas que se deslizan se cargan al acercarse, para que no aparezcan vacías al pasar
 let nio;
 function near() {
   const load = (el) => $$('img', el).forEach((x) => { x.loading = 'eager'; });
-  if (!('IntersectionObserver' in window)) return [$('#works'), $('#cPhotos')].forEach(load);
+  if (!('IntersectionObserver' in window)) return [$('#works'), $('#cPhotos'), $('#dishes')].forEach(load);
   nio?.disconnect();
   nio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { load(e.target); nio.unobserve(e.target); } }), { rootMargin: '700px 0px' });
-  [$('#works'), $('#cPhotos')].forEach((e) => nio.observe(e));
+  [$('#works'), $('#cPhotos'), $('#dishes')].forEach((e) => nio.observe(e));
 }
 let cat = 'all';
 function spots() {
@@ -346,6 +356,7 @@ document.addEventListener('click', (e) => {
   if ((b = hit('[data-lang]'))) return setLang(b.dataset.lang);
   if ((b = hit('[data-type]'))) { type = b.dataset.type; $$('[data-type]').forEach((x) => x.setAttribute('aria-pressed', x === b)); works(); return near(); }
   if ((b = hit('[data-move]'))) { const ul = $('#works'); return ul.scrollBy({ left: b.dataset.move * step() * Math.max(1, Math.floor((ul.clientWidth + 40) / step())), behavior: 'smooth' }); }
+  if ((b = hit('[data-dish]'))) { const u = $('#dishes'); return u.scrollBy({ left: b.dataset.dish * u.clientWidth * .7, behavior: 'smooth' }); }
   if ((b = hit('[data-cat]'))) { cat = b.dataset.cat; $$('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', x === b)); return spots(); }
   if (hit('[data-ig]')) return CONFIG.instagram ? window.open(CONFIG.instagram, '_blank', 'noopener') : toast(L('Instagram de Sui por confirmar', 'Sui Instagram to be confirmed'));
 });

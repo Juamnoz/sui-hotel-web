@@ -11,7 +11,7 @@
 <link rel="preload" as="image" type="image/avif" imagesrcset="../img/hero-4-m.avif 1200w, ../img/hero-4.avif 2000w" imagesizes="(max-width:720px) 290vw, 100vw" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/LexendDeca-VariableFont_wght.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/CoreSansA35Light.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -137,7 +137,7 @@
     <div class="grid mn">
       <div class="mn__text">
         <p class="label" data-en="Café">Café</p>
-        <h2>Medias Nueves.</h2>
+        <h2>Medias<br>Nueves.</h2>
         <p class="body" data-en="A café that celebrates Colombian cooking with a modern eye. Tinto de caspete, church empanadas, mote arepas, bolis and raspado: what’s ours, made by hand. And yes, what doesn’t kill you, fattens you.">Un café que celebra la cocina colombiana con mirada moderna. Tinto de caspete, empanada de iglesia, arepa de mote, bolis y raspado: lo nuestro, hecho con las manos. Y sí, lo que no mata engorda.</p>
         <ul class="mn__facts">
           <li><span data-en="Hours to be confirmed">Horario por confirmar</span><b data-en="Monday to Sunday, 7 a.m. to 5 p.m.">Lunes a domingo, 7 a.m. a 5 p.m.</b></li>
@@ -145,9 +145,17 @@
         </ul>
         <button type="button" class="btn" data-wa="mn" data-en="Book a table">Reservar mesa</button>
       </div>
-      <div class="mn__photos"><figure class="fade"><picture><source type="image/avif" srcset="../img/mn-carta.avif 933w" sizes="(max-width:760px) 46vw, 24vw"><source type="image/webp" srcset="../img/mn-carta.webp 933w" sizes="(max-width:760px) 46vw, 24vw"><img src="../img/mn-carta.webp" alt="Carta de Medias Nueves" loading="lazy" decoding="async"></picture></figure><figure class="fade"><picture><source type="image/avif" srcset="../img/mn-mesa.avif 1200w" sizes="(max-width:760px) 46vw, 24vw"><source type="image/webp" srcset="../img/mn-mesa.webp 1200w" sizes="(max-width:760px) 46vw, 24vw"><img src="../img/mn-mesa.webp" alt="Mesa servida en Medias Nueves" loading="lazy" decoding="async"></picture></figure></div>
+      <div class="mn__duo">
+        <video id="mnVideo" muted loop playsinline preload="none" poster="../video/c2610.webp" data-src="../video/c2610.mp4" aria-label="La entrada de Medias Nueves en la calle"></video>
+        <figure><picture><source type="image/avif" srcset="../img/mn-carta.avif 933w" sizes="(max-width:760px) 46vw, 24vw"><source type="image/webp" srcset="../img/mn-carta.webp 933w" sizes="(max-width:760px) 46vw, 24vw"><img src="../img/mn-carta.webp" alt="Carta de Medias Nueves" loading="lazy" decoding="async"></picture></figure>
+        <p class="mn__tag" data-en="Off-hours kitchen">Cocina a deshoras</p>
+      </div>
     </div>
-    <h3 class="big mn__h" data-en="Hidden flavors, at any hour.">Sabores escondidos, a la hora que sea.</h3>
+    <ul class="mn__line">
+      <li>Tinto de caspete</li><li>Empanada de iglesia</li><li>Arepa de mote</li><li data-en="What doesn’t kill you, fattens you">Lo que no mata, engorda</li>
+    </ul>
+    <div class="mn__bar"><h3 class="big" data-en="Hidden flavors, at any hour.">Sabores escondidos, a la hora que sea.</h3>
+      <div class="works__nav"><button type="button" class="arr arr--p" data-dish="-1" aria-label="Fotos anteriores"></button><button type="button" class="arr arr--n" data-dish="1" aria-label="Fotos siguientes"></button></div></div>
     <ul class="dishes" id="dishes"></ul>
   </div>
 </section>
@@ -307,6 +315,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>

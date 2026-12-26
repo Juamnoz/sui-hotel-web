@@ -8,7 +8,7 @@
 @font-face{font-family:"Core Sans A";src:url(../fonts/CoreSansA55Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 
 :root{
-  --paper:#F7F6F3; --cream:#F1EADF; --sand:#E7DAC4; --bone:#E1E0DB; --ink:#1C1E1C;
+  --paper:#F7F6F3; --cream:#F1EADF; --sand:#E7D3B1; --bone:#E1E0DB; --ink:#1C1E1C;
   --fg:var(--ink); --mute:#5F625D; --line:rgba(28,30,28,.18);
   --head:"Lexend Deca",system-ui,sans-serif; --text:"Core Sans A",system-ui,sans-serif;
   --gap:clamp(16px,2vw,32px); --pad:clamp(20px,6vw,104px); --hdr:68px;
@@ -163,15 +163,22 @@ figcaption{font-size:14px;font-weight:400;color:var(--mute);margin-top:12px}
 /* ---------- medias nueves ---------- */
 .mn{align-items:center}
 .mn__text{grid-column:1/6}
-.mn__photos{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
-.mn__photos picture{aspect-ratio:2/3}
+/* el video de la calle y la carta encima, derechos */
+.mn__duo{grid-column:7/13;position:relative;padding:0 0 clamp(36px,4vw,64px) 24%}
+.mn__duo video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);background:var(--ink)}
+.mn__duo figure{position:absolute;left:0;bottom:0;width:42%;border:8px solid var(--sand);border-width:8px 8px 0 0}
+.mn__duo figure picture{aspect-ratio:3/4}
+.mn__tag{position:absolute;bottom:calc(clamp(36px,4vw,64px) + 20px);right:20px;background:var(--ink);color:var(--paper);font-weight:400;font-size:15px;line-height:1;padding:12px 18px;border-radius:99px}
 .mn__facts{display:flex;flex-wrap:wrap;gap:16px 40px;margin:28px 0;padding-top:20px;border-top:1px solid var(--line)}
 .mn__facts span{display:block;font-size:15px;font-weight:400;color:var(--mute)}
 .mn__facts b,.mn__facts a{font:500 18px/1.5 var(--head);letter-spacing:-.01em}
 .mn__facts a{border-bottom:1px solid currentColor}
-.mn__h{margin-top:clamp(64px,7vw,112px)}
-.dishes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px var(--gap);margin-top:40px}
-.dishes picture{aspect-ratio:1}
+.mn__line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;margin-top:clamp(64px,7vw,112px);padding:26px 0;border:solid var(--ink);border-width:1px 0;font:600 clamp(21px,1.9vw,30px)/1.2 var(--head);letter-spacing:-.02em}
+.mn__bar{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:clamp(64px,7vw,112px) 0 40px}
+.dishes{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 calc(50% - 50vw);--in:max(var(--pad),calc(50vw - 760px + var(--pad)));padding:0 var(--in);scroll-padding:0 var(--in)}
+.dishes li{--h:clamp(300px,30vw,460px);flex:0 0 calc(var(--h)*.76);scroll-snap-align:start}
+.dishes .wide{flex-basis:calc(var(--h)*1.45)}
+.dishes picture{height:var(--h)}
 .dishes h4{margin-top:16px}
 .dishes p{font-size:15px;font-weight:400;color:var(--mute);line-height:1.5;margin-top:2px}
 
@@ -351,6 +358,7 @@ dialog[open]{animation:in .3s ease}
   .nav{display:none}.burger{display:block}
   .header__side{gap:14px}
   .works{--n:2}
+  .mn__line{display:grid;grid-template-columns:1fr 1fr}
   .amen{grid-template-columns:1fr 1fr}
   .ig{grid-template-columns:repeat(3,minmax(0,1fr))}
   .near__map,.near__list{grid-column:1/-1;padding:0}
@@ -370,17 +378,21 @@ dialog[open]{animation:in .3s ease}
   .hero__photo [data-n=hero-3] img{object-position:58% 50%}
   .hero .label{margin-bottom:16px}
   .hero__sub{margin-top:16px}
-  .concept__text,.concept__photo,.brand__photo,.brand__text,.mn__photos,.mn__text{grid-column:1/-1}
+  .concept__text,.concept__photo,.brand__photo,.brand__text,.mn__duo,.mn__text{grid-column:1/-1}
   .concept__photo{margin-top:48px}
   .brand__text{margin-top:32px}
-  .mn__photos{margin-top:40px;gap:14px}
+  .mn__duo{margin-top:48px;padding-left:18%}
+  .mn__line{grid-template-columns:1fr;gap:8px}
+  .mn__tag{right:12px;bottom:48px;padding:10px 14px;font-size:14px}
+  .mn__bar .works__nav{display:none}
+  .dishes{gap:14px}
   .wide picture{aspect-ratio:4/3}
-  .pieces,.dishes{gap:36px 14px}
+  .pieces{gap:36px 14px}
   .works__bar{flex-direction:column;align-items:stretch;margin-bottom:16px}
   .works__nav{justify-content:space-between;margin:0 -14px}
   .works{gap:16px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scroll-padding:0 var(--pad)}
   .work{flex-basis:78%}
-  .pieces,.dishes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pieces{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pieces h4{margin-top:12px}
   .events,.places,.quotes,.foot__top{grid-template-columns:1fr}
   .events picture{aspect-ratio:4/3}
