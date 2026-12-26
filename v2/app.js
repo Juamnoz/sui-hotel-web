@@ -220,8 +220,8 @@ function openRoom(i) {
   const ok = SUITES.map((x, n) => (x.soon ? -1 : n)).filter((n) => n >= 0), at = ok.indexOf(i), prev = ok[(at - 1 + ok.length) % ok.length], next = ok[(at + 1) % ok.length];
   $('#roomIn').innerHTML = `<button type="button" class="x" data-close aria-label="${L('Cerrar', 'Close')}"></button>
   <div class="wrap grid room__in">
-    <ul class="room__photos">${order.map((n, k) => `<li>${pic(`${s.id}-${n}`, '(max-width:760px) 190vw, 62vw', `Suite ${s.name}, ${L('foto', 'photo')} ${k + 1}`)}</li>`).join('')}</ul>
-    <div class="pager"><button type="button" class="arr arr--p" data-photo="-1" aria-label="${L('Foto anterior', 'Previous photo')}"></button><p id="photoN"></p><button type="button" class="arr arr--n" data-photo="1" aria-label="${L('Foto siguiente', 'Next photo')}"></button></div>
+    <ul class="room__photos" data-photos>${order.map((n, k) => `<li><button type="button" data-full="${k}" aria-label="${L('Ver en pantalla completa: foto', 'View full screen: photo')} ${k + 1}">${pic(`${s.id}-${n}`, '(max-width:760px) 190vw, 62vw', `Suite ${s.name}, ${L('foto', 'photo')} ${k + 1}`)}</button></li>`).join('')}</ul>
+    ${pagerHTML()}
     <div class="room__info"><div class="room__stick">
       <p class="label">Suite ${num(i)}</p><h2>${s.name}</h2><p class="body">${t(s.phrase)}</p>
       <ul class="facts"><li><span>${L('Tipo', 'Type')}</span>${t(TYPE[s.type])}</li><li><span>${L('Cama', 'Bed')}</span>${t(s.facts.bed)}</li><li><span>${L('Huéspedes', 'Guests')}</span>${s.facts.guests}</li><li><span>${L('Baño', 'Bathroom')}</span>${L('Privado', 'Private')}</li></ul>
@@ -229,21 +229,51 @@ function openRoom(i) {
       <div class="room__pz"><p class="label">${L('Piezas de esta suite', 'Pieces in this suite')}</p><ul>${s.pieces.map((k) => `<li>${pic(PIECES[k].img, '120px')}${t(PIECES[k])}</li>`).join('')}</ul></div>
       <nav class="room__nav" aria-label="${L('Otras suites', 'Other suites')}"><button type="button" data-suite="${prev}"><span>${L('Anterior', 'Previous')}</span>${SUITES[prev].name}</button><button type="button" data-suite="${next}"><span>${L('Siguiente', 'Next')}</span>${SUITES[next].name}</button></nav>
     </div></div></div>`;
-  const d = $('#room'); show(d); d.scrollTop = 0; pager();
+  const d = $('#room'); show(d); d.scrollTop = 0; gallery = { id: s.id, name: s.name, order }; pager(d);
 }
 
-// paginación de las fotos en celular: se lee del deslizamiento, así dedo y flechas dicen lo mismo
-function pager() {
-  const ul = $('.room__photos'), n = ul.children.length; let at = -1, wait = false;
+// paginación de fotos: se lee del deslizamiento, así dedo y flechas dicen lo mismo
+const pagerHTML = () => `<div class="pager"><button type="button" class="arr arr--p" data-photo="-1" aria-label="${L('Foto anterior', 'Previous photo')}"></button><p class="pager__n"></p><button type="button" class="arr arr--n" data-photo="1" aria-label="${L('Foto siguiente', 'Next photo')}"></button></div>`;
+const photoAt = (ul) => Math.round(ul.scrollLeft / (ul.clientWidth || 1));
+function pager(root) {
+  const ul = $('[data-photos]', root), n = ul.children.length; let at = -1, wait = false;
   const paint = () => {
-    wait = false; const k = Math.round(ul.scrollLeft / ul.clientWidth); if (k === at) return; at = k;
-    $('#photoN').textContent = L(`Foto ${k + 1} de ${n}`, `Photo ${k + 1} of ${n}`);
-    $('[data-photo="-1"]').disabled = k <= 0; $('[data-photo="1"]').disabled = k >= n - 1;
+    wait = false; const k = photoAt(ul); if (k === at) return; at = k;
+    $('.pager__n', root).textContent = L(`Foto ${k + 1} de ${n}`, `Photo ${k + 1} of ${n}`);
+    $('[data-photo="-1"]', root).disabled = k <= 0; $('[data-photo="1"]', root).disabled = k >= n - 1;
   };
   ul.addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(paint); } }, { passive: true });
-  $$('[data-photo]').forEach((b) => b.addEventListener('click', () => ul.scrollTo({ left: (at + +b.dataset.photo) * ul.clientWidth, behavior: 'smooth' })));
+  $$('[data-photo]', root).forEach((b) => b.addEventListener('click', () => ul.scrollTo({ left: (at + +b.dataset.photo) * ul.clientWidth, behavior: 'smooth' })));
   paint();
 }
+
+/* ---------- foto en pantalla completa: entera, sin recorte ---------- */
+let gallery = { id: '', name: '', order: [] };
+function openFull(k) {
+  $('#fullIn').innerHTML = `<button type="button" class="x" data-close aria-label="${L('Cerrar', 'Close')}"></button>
+    <ul class="full__photos" data-photos>${gallery.order.map((n, i) => `<li>${pic(`${gallery.id}-${n}`, '(max-width:760px) 200vw, 100vw', `Suite ${gallery.name}, ${L('foto', 'photo')} ${i + 1}`)}</li>`).join('')}</ul><p class="full__tip">${L('Toca la foto para ampliarla', 'Tap the photo to enlarge it')}</p>${pagerHTML()}`;
+  const d = $('#full'); show(d);
+  const ul = $('[data-photos]', d); ul.scrollLeft = k * ul.clientWidth; pager(d);
+}
+$('#full').addEventListener('close', () => { // la ficha queda en la misma foto que se estaba viendo
+  const ul = $('#room [data-photos]'); if (ul && $('#full').k >= 0) ul.scrollLeft = $('#full').k * ul.clientWidth;
+});
+$('#full').addEventListener('scroll', (e) => { if (!e.target.matches('[data-photos]')) return; const k = photoAt(e.target); if (k !== $('#full').k) { $('#full').k = k; if ($('#full .big')) small(); } }, true);
+// tocar la foto la agranda a toda la altura (se recorre con el dedo) y otro toque la devuelve; al pasar de foto se devuelve sola
+const small = () => { $$('#full .big').forEach((x) => x.classList.remove('big')); tip(); };
+const tip = () => { $('.full__tip').textContent = $('#full .big') ? L('Desliza para recorrerla · toca para reducirla', 'Swipe to look around · tap to shrink it') : L('Toca la foto para ampliarla', 'Tap the photo to enlarge it'); };
+$('#full').addEventListener('click', (e) => {
+  const li = e.target.closest('img')?.closest('li'); if (!li || !matchMedia('(orientation:portrait) and (max-width:760px)').matches) return;
+  if (li.classList.contains('big')) return small();
+  small(); li.classList.add('big'); li.scrollLeft = (li.scrollWidth - li.clientWidth) / 2; tip();
+});
+$('#full').addEventListener('keydown', (e) => {
+  const b = { ArrowLeft: '-1', ArrowRight: '1' }[e.key]; if (b) { e.preventDefault(); $(`#full [data-photo="${b}"]`).click(); }
+});
+addEventListener('resize', () => { // al girar el celular se queda en la misma foto
+  const d = $('#full'); if (!d.open) return; const ul = $('[data-photos]', d), k = d.k || 0;
+  requestAnimationFrame(() => { ul.scrollLeft = k * ul.clientWidth; });
+});
 
 /* ---------- clics ---------- */
 const MSG = {
@@ -261,6 +291,7 @@ document.addEventListener('click', (e) => {
   if ((b = hit('[data-close]'))) return b.closest('dialog').close();
   if ((b = hit('#menu a'))) return $('#menu').close();
   if ((b = hit('[data-book]'))) return openBook(b.dataset.book, b.dataset.for);
+  if ((b = hit('[data-full]'))) { $('#full').k = +b.dataset.full; return openFull(+b.dataset.full); }
   if ((b = hit('[data-suite]'))) return openRoom(+b.dataset.suite);
   if ((b = hit('[data-wa]'))) return openWA(t(MSG[b.dataset.wa]));
   if ((b = hit('[data-piece]'))) return openWA(L(`Hola Sui Galerie, me interesa la pieza: ${b.dataset.piece}.`, `Hi Sui Galerie, I’m interested in: ${b.dataset.piece}.`));
