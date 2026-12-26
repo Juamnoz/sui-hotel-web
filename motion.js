@@ -161,7 +161,7 @@
     opacity: 1, scale: 1, y: 0, rotation: 0, duration: touch ? 0.9 : 1.6, ease: touch ? 'back.out(1.4)' : 'elastic.out(1, 0.75)', stagger: { each: 0.07, from: 'center' }, clearProps: touch ? 'all' : '',
     scrollTrigger: { trigger: claim, start: 'top 65%', once: true },
   });
-  cardEls.forEach((c) => {
+  if (!touch) cardEls.forEach((c) => {
     const d = +c.dataset.depth || 1;
     gsap.fromTo($('.hcard__m', c), { y: (mobile ? 40 : 120) * d }, { y: (mobile ? -40 : -120) * d, ease: 'none', scrollTrigger: { trigger: claim, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
@@ -178,7 +178,7 @@
     const man = $('.manifesto'); if (!man) return;
     man.classList.add('is-live');
     gsap.fromTo($$('.manifesto__lines li', man), { x: 0, y: 26, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.14, scrollTrigger: { trigger: man, start: 'top 45%', once: true } });
-    gsap.fromTo($('.man__video', man), { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: man, start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (!touch) gsap.fromTo($('.man__video', man), { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: man, start: 'top bottom', end: 'bottom top', scrub: true } });
   })();
 
   /* ---------- SUITES: arco que gira con el scroll ---------- */
@@ -269,6 +269,11 @@
   function galerie() {
     const gh = $('.galerie__hero'); if (!gh) return;
     const cards = $$('.gcard', gh);
+    // celular: entran una vez y luego bajan con la página. Moverlas por código con el scroll llega un cuadro tarde y tiembla
+    if (touch) {
+      gsap.fromTo(cards, { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.1, clearProps: 'transform,opacity', scrollTrigger: { trigger: gh, start: 'top 80%', once: true } });
+      return;
+    }
     gsap.fromTo(cards, { y: 120, opacity: 0, rotate: (i) => [-8, 6, -4][i] }, { y: 0, opacity: 1, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: gh, start: 'top 70%', once: true } });
     cards.forEach((c) => {
       const d = +c.dataset.depth;

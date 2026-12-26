@@ -1287,7 +1287,7 @@ body.dock-hide.pk-open .booker.is-dock{opacity:1;pointer-events:auto;transform:t
   .amenities{margin-top:36px}
 
   /* galerie: tarjetas sin pisar el título */
-  .galerie__hero{padding-top:calc(var(--hdr) + 320px)}
+  .galerie__hero{padding-top:calc(var(--hdr) + max(72vw + 16px, 60vw + 70px) + 20px)}
   .g2{top:calc(var(--hdr) + 16px);width:48vw}
   .g3{top:calc(var(--hdr) + 70px);width:40vw}
   .featured__mosaic{grid-template-columns:1fr 1fr!important;grid-auto-rows:46vw!important;gap:10px!important}
@@ -1344,6 +1344,7 @@ picture{display:contents}
   /* una capa por pieza, no cuatro */
   .hcard,.hcard__p,.hcard__f:not(.hcard__f--swing),.gcard,.ecard{will-change:auto}
   .hcard__f{box-shadow:0 18px 30px -16px rgba(28,30,28,.45),0 0 0 1px rgba(28,30,28,.06)}
+  .hcard__m,.galerie__heroimg,.manifesto__bg,.man__video{will-change:auto}
   .hero__frame{will-change:transform}
   .hero__frame.is-round{border-radius:0 0 28px 28px}
   .header.is-solid{background:rgba(243,243,240,.97);backdrop-filter:none;-webkit-backdrop-filter:none}

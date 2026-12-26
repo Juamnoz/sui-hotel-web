@@ -420,7 +420,7 @@ function scrollFx() {
   const themed = $$('[data-theme]');
   const navLinks = $$('.nav a');
   const sections = navLinks.map((a) => $(a.getAttribute('href')));
-  const par = $$('.parallax'), parBg = $$('.parallax-bg, .manifesto__bg');
+  const par = TOUCH ? [] : $$('.parallax'), parBg = TOUCH ? [] : $$('.parallax-bg, .manifesto__bg'); // en celular los fondos van con la página
   let ticking = false;
   const onScroll = () => {
     const y = scrollY, vh = innerHeight;
