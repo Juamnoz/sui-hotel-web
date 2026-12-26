@@ -79,6 +79,8 @@ figcaption{font-size:14px;font-weight:400;color:var(--mute);margin-top:12px}
 /* ---------- portada ---------- */
 .hero{position:relative;height:calc(100svh - var(--hdr) - 92px);min-height:500px;max-height:1000px;background:var(--ink);color:#fff;display:flex;align-items:flex-end;overflow:hidden}
 .hero__photo,.hero__photo picture,.hero__photo img{position:absolute;inset:0;height:100%}
+.hero__photo picture{opacity:0;transition:opacity 1.8s ease}
+.hero__photo picture.on{opacity:1}
 .hero__photo img{object-fit:cover;object-position:60% 50%}
 .hero__photo::after{content:"";position:absolute;inset:0;background:rgba(20,21,20,.5)}
 .hero__text{position:relative;padding-bottom:clamp(36px,5vw,76px)}
@@ -92,7 +94,7 @@ figcaption{font-size:14px;font-weight:400;color:var(--mute);margin-top:12px}
 .stay__f{grid-column:span 3;padding:14px 0}
 .stay__f span{display:block;font-size:14px;font-weight:400;color:var(--mute)}
 .stay__f b{font-weight:400;font-size:17px}
-.stay__go{grid-column:span 3;justify-self:end}
+.stay__go{grid-column:span 3;justify-self:end;min-width:200px}
 
 /* ---------- encabezado de sección ---------- */
 .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin-bottom:clamp(36px,4.5vw,72px)}
@@ -268,7 +270,6 @@ dialog[open]{animation:in .3s ease}
 .toast.on{opacity:1;visibility:visible}
 
 /* ---------- tableta ---------- */
-@media(min-width:761px) and (max-width:1200px){.stay__go{margin-right:28px}}
 @media(max-width:1100px){
   .nav{display:none}.burger{display:block}
   .header__side{gap:14px}
@@ -286,14 +287,17 @@ dialog[open]{animation:in .3s ease}
   :root{--hdr:60px}
   .header__logo img{height:26px}
   .header__book{height:36px;padding:0 15px}
-  .hero{height:calc(100svh - var(--hdr) - 140px);min-height:440px}
+  .hero{height:calc(100svh - var(--hdr) - 158px);min-height:420px}
   .hero__photo img{object-position:97% 50%}
+  .hero__photo [data-n=hero-1] img{object-position:50% 50%}
+  .hero__photo [data-n=hero-2] img{object-position:62% 50%}
+  .hero__photo [data-n=hero-3] img{object-position:58% 50%}
   .hero .label{margin-bottom:16px}
   .hero__sub{margin-top:16px}
-  .stay__in{row-gap:0;padding-top:12px;padding-bottom:16px;min-height:140px}
+  .stay__in{row-gap:0;padding-top:10px;padding-bottom:16px;min-height:158px}
   .stay__f{grid-column:span 4;padding:6px 0 8px}
   .stay__f b{font-size:16px;white-space:nowrap}
-  .stay__go{grid-column:1/-1;justify-self:start;padding-top:6px}
+  .stay__go{grid-column:1/-1;width:100%;justify-self:stretch}
   .head>:first-child,.head>:nth-child(2),.concept__text,.concept__photo,.brand__photo,.brand__text,.mn__photo,.mn__text{grid-column:1/-1}
   .head>:nth-child(2){margin-top:20px}
   .head>.head__end{justify-self:start;margin-top:14px}

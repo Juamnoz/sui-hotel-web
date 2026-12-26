@@ -264,6 +264,36 @@ $('#quoteForm').addEventListener('submit', (e) => {
     `Hi Sui, quote request: ${type}. Name: ${f.get('name')} · Email: ${f.get('email')} · Date: ${f.get('date') || 'TBD'} · People: ${f.get('people')}. ${f.get('msg')}`).trim());
 });
 
+/* ---------- portada: las fotos se relevan con un fundido ---------- */
+const box = $('#heroPhoto'), PHOTOS = ['hero-4', 'hero-3', 'hero-1', 'hero-2'];
+let seen = true, k = 0, busy = false;
+const slide = (n) => { // se crea y se abre un turno antes de mostrarse
+  let p = $(`[data-n="${n}"]`, box); if (p) return p;
+  const d = document.createElement('div'); d.innerHTML = pic(n, '(max-width:760px) 290vw, 100vw');
+  p = d.firstChild; p.dataset.n = n; $('img', p).loading = 'eager'; box.append(p); return p;
+};
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const start = () => setTimeout(() => {
+    slide(PHOTOS[1]);
+    setInterval(async () => {
+      if (!seen || busy || document.hidden || $('dialog[open]')) return;
+      busy = true;
+      const now = slide(PHOTOS[k]), next = slide(PHOTOS[(k + 1) % PHOTOS.length]);
+      const ok = await $('img', next).decode().then(() => true, () => false); // si no ha llegado, se queda la actual
+      if (ok) {
+        box.append(next); void next.offsetWidth; next.classList.add('on'); k = (k + 1) % PHOTOS.length;
+        setTimeout(() => { now.classList.remove('on'); slide(PHOTOS[(k + 1) % PHOTOS.length]); busy = false; }, 1900);
+      } else busy = false;
+    }, 6000);
+  }, 1000);
+  document.readyState === 'complete' ? start() : addEventListener('load', start, { once: true });
+}
+// el botón de WhatsApp aparece al dejar atrás la portada: ahí no compite con Reservar
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe($('.hero'));
+  new IntersectionObserver(([e]) => { const on = !e.isIntersecting; if (!on) waOpen(false); $('#wa').hidden = !on; }).observe($('.stay'));
+} else $('#wa').hidden = false;
+
 let saved; try { saved = localStorage.getItem('sui-lang'); } catch (e) {}
 saved === 'en' ? setLang('en') : render();
 })();
