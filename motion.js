@@ -9,8 +9,10 @@
   if (!window.gsap || !window.ScrollTrigger || reduce) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ---------- scroll con peso ---------- */
-  if (window.Lenis) {
+  /* ---------- scroll con peso (solo con mouse) ----------
+     Con el dedo manda el scroll nativo: Lenis escucha cada toque y obliga al celular a esperar al código. */
+  const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (window.Lenis && !touch) {
     const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, anchors: { offset: -70 } });
     window.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
@@ -28,15 +30,13 @@
   });
   // el sol recorre la página en arco, como la luz de un día
   gsap.set(sun, { xPercent: -50, yPercent: -50 });
+  const sunX = gsap.quickTo(sun, 'x', { duration: 0.6, ease: 'power1.out' }), sunY = gsap.quickTo(sun, 'y', { duration: 0.6, ease: 'power1.out' });
   ScrollTrigger.create({
     start: 0, end: 'max',
     onUpdate: (st) => {
       const p = st.progress;
-      gsap.to(sun, {
-        x: innerWidth * (0.05 + 0.9 * p),
-        y: innerHeight * (0.85 - Math.sin(p * Math.PI) * 0.75),
-        duration: 0.6, ease: 'power1.out', overwrite: 'auto',
-      });
+      sunX(innerWidth * (0.05 + 0.9 * p));
+      sunY(innerHeight * (0.85 - Math.sin(p * Math.PI) * 0.75));
     },
   });
   ['#galerie', '.manifesto', '.footer'].forEach((s) => {
@@ -70,8 +70,8 @@
       if (h.closest('.hero') || h.dataset.split) return;
       h.classList.remove('reveal'); h.classList.add('is-in');
       splitWords(h);
-      gsap.fromTo($$('.wi', h), { yPercent: 110, rotate: 4, filter: 'blur(8px)', opacity: 0 }, {
-        yPercent: 0, rotate: 0, filter: 'blur(0px)', opacity: 1, duration: 1.1, ease: 'power4.out', stagger: 0.06,
+      gsap.fromTo($$('.wi', h), { yPercent: 110, rotate: 4, opacity: 0, ...(touch ? {} : { filter: 'blur(8px)' }) }, {
+        yPercent: 0, rotate: 0, opacity: 1, ...(touch ? {} : { filter: 'blur(0px)' }), duration: 1.1, ease: 'power4.out', stagger: 0.06, clearProps: 'all',
         scrollTrigger: { trigger: h, start: 'top 86%', once: true },
       });
     });
@@ -82,6 +82,11 @@
     $$('main figure:not(.hcard):not([data-curtain])').forEach((f) => {
       if (f.closest('.ecard, .scard, .hero, .rcard, .claim')) return;
       f.dataset.curtain = '1';
+      // celular: misma entrada, solo con transform y opacidad (recortar la foto en cada cuadro tiraba el scroll)
+      if (touch) {
+        gsap.fromTo(f, { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: f, start: 'top 92%', once: true } });
+        return;
+      }
       const img = $('img, video', f);
       const tl = gsap.timeline({ scrollTrigger: { trigger: f, start: 'top 88%', toggleActions: 'play none none none' } });
       tl.fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath' });
@@ -96,12 +101,15 @@
   const mobile = matchMedia('(max-width: 720px)').matches;
 
   if (mobile) {
-    // celular: sin pin (evita el vacío); la foto se aleja y redondea mientras sale
+    // celular: sin pin (evita el vacío); la foto se aleja y redondea mientras sale.
+    // Solo transform: recortar con clip-path repintaba la foto entera en cada cuadro.
+    gsap.set(frame, { transformOrigin: '50% 100%' });
     gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6,
+        trigger: hero, start: 'top top', end: 'bottom top', scrub: true,
         onUpdate: (st) => {
+          frame.classList.toggle('is-round', st.progress > 0.01);
           const t = st.progress > 0.88 ? 'light' : 'dark';
           if (hero.dataset.theme !== t) { hero.dataset.theme = t; window.suiHeaderUpdate?.(); }
         },
@@ -109,8 +117,8 @@
     })
       .fromTo(brand, { y: 0, opacity: 1 }, { y: -80, opacity: 0, duration: 0.5 }, 0)
       .fromTo(bottom, { y: 0, opacity: 1 }, { y: 40, opacity: 0, duration: 0.3 }, 0)
-      .fromTo(frame, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(0% 3% 0% 3% round 0px 0px 26px 26px)', duration: 0.6 }, 0)
-      .fromTo(slides, { scale: 1, yPercent: 0 }, { scale: 1.1, yPercent: 12, duration: 1 }, 0);
+      .fromTo(frame, { scale: 1 }, { scale: 0.94, duration: 0.6 }, 0)
+      .fromTo(slides, { yPercent: 0 }, { yPercent: 4, duration: 1 }, 0);
   } else
   gsap.timeline({
     defaults: { ease: 'none' },
@@ -148,9 +156,9 @@
 
   /* ---------- LA FRASE: piezas de la casa en capas ---------- */
   const claim = $('.claim');
-  const cardEls = $$('.hcard'), faces = cardEls.map((c) => $('.hcard__f', c));
+  const cardEls = $$('.hcard').filter((c) => getComputedStyle(c).display !== 'none'), faces = cardEls.map((c) => $('.hcard__f', c));
   gsap.fromTo(faces, { opacity: 0, scale: 0.4, y: 160, rotation: (i) => (i % 2 ? 18 : -18) }, {
-    opacity: 1, scale: 1, y: 0, rotation: 0, duration: 1.6, ease: 'elastic.out(1, 0.75)', stagger: { each: 0.07, from: 'center' },
+    opacity: 1, scale: 1, y: 0, rotation: 0, duration: touch ? 0.9 : 1.6, ease: touch ? 'back.out(1.4)' : 'elastic.out(1, 0.75)', stagger: { each: 0.07, from: 'center' }, clearProps: touch ? 'all' : '',
     scrollTrigger: { trigger: claim, start: 'top 65%', once: true },
   });
   cardEls.forEach((c) => {
@@ -339,6 +347,6 @@
   document.addEventListener('load', (e) => {
     if (e.target.tagName !== 'IMG') return;
     clearTimeout(rt);
-    rt = setTimeout(() => { const h = document.documentElement.scrollHeight; if (Math.abs(h - lastH) > 2) { lastH = h; ScrollTrigger.refresh(); } }, 250);
+    rt = setTimeout(() => { const h = document.documentElement.scrollHeight; if (Math.abs(h - lastH) > 2) { lastH = h; ScrollTrigger.refresh(true); } }, 250); // true: si está deslizando, espera a que termine
   }, true);
 })();

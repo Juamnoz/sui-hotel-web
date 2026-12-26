@@ -3,7 +3,7 @@
 'use strict';
 
 /* ---------- fotos: AVIF (o WebP) y tamaño según pantalla ---------- */
-const IM = {"amen-bano":[1200,0],"amen-cafe":[667,0],"amen-minibar":[1000,0],"amen-toalla":[1200,0],"art-1":[933,0],"art-2":[933,0],"art-3":[800,0],"art-4":[800,0],"art-5":[933,0],"art-6":[800,0],"art-7":[933,0],"art-8":[800,0],"br-calle":[2000,1],"br-celosia":[1800,1],"br-jardin":[1600,1],"br-verde":[800,0],"concept-chinchorro":[933,0],"concept-luz":[933,0],"concept-patio":[1600,1],"concept-tejido":[800,0],"ev-buyout":[1600,1],"ev-corp":[1600,1],"ev-mesa":[1600,1],"ev-terraza":[1800,1],"footer":[1026,0],"gal-cover":[2000,1],"gal-libros":[1600,1],"gal-mueble":[1600,1],"gal-sala":[1600,1],"hero-1":[1600,1],"hero-2":[1600,1],"hero-3":[1600,1],"hero-4":[2000,1],"ig-1":[600,0],"ig-2":[600,0],"ig-3":[600,0],"ig-4":[600,0],"ig-5":[600,0],"ig-6":[600,0],"ig-7":[600,0],"ig-8":[600,0],"ig-9":[600,0],"kogui-1":[1600,1],"kogui-2":[1400,1],"kogui-3":[1400,1],"kogui-4":[800,0],"kogui-5":[852,0],"mn-cafe":[800,0],"mn-carta":[933,0],"mn-chef":[800,0],"mn-cocina":[800,0],"mn-coctel":[800,0],"mn-mesa":[1200,0],"mn-plato1":[800,0],"mn-plato2":[800,0],"mn-plato3":[800,0],"mn-plato4":[800,0],"mn-terraza":[2000,1],"nasa-1":[1600,1],"nasa-2":[1400,1],"nasa-3":[1400,1],"nasa-4":[800,0],"nasa-5":[1400,1],"pijao-1":[1600,1],"pijao-2":[1400,1],"pijao-3":[1400,1],"pijao-4":[1400,1],"pijao-5":[1400,1],"pz-banco":[1000,0],"pz-ceramica":[667,0],"pz-chinchorro":[667,0],"pz-escalera":[667,0],"pz-lampara":[667,0],"pz-tapete":[667,0],"tukano-1":[1800,1],"tukano-2":[1400,1],"tukano-3":[1400,1],"tukano-4":[1400,1],"tukano-5":[1400,1],"tule-1":[1600,1],"tule-2":[1400,1],"tule-3":[1400,1],"tule-4":[800,0],"tule-5":[1400,1],"uitoto-1":[1600,1],"uitoto-2":[1400,1],"uitoto-3":[1400,1],"uitoto-4":[1400,1],"uitoto-5":[1400,1],"wayu-1":[1600,1],"wayu-2":[1400,1],"wayu-3":[1400,1],"wayu-4":[1400,1],"wayu-5":[800,0]};
+const IM = {"gal-cover-soft":[960,0],"art-7-soft":[480,0],"amen-bano":[1200,0],"amen-cafe":[667,0],"amen-minibar":[1000,0],"amen-toalla":[1200,0],"art-1":[933,0],"art-2":[933,0],"art-3":[800,0],"art-4":[800,0],"art-5":[933,0],"art-6":[800,0],"art-7":[933,0],"art-8":[800,0],"br-calle":[2000,1],"br-celosia":[1800,1],"br-jardin":[1600,1],"br-verde":[800,0],"concept-chinchorro":[933,0],"concept-luz":[933,0],"concept-patio":[1600,1],"concept-tejido":[800,0],"ev-buyout":[1600,1],"ev-corp":[1600,1],"ev-mesa":[1600,1],"ev-terraza":[1800,1],"footer":[1026,0],"gal-cover":[2000,1],"gal-libros":[1600,1],"gal-mueble":[1600,1],"gal-sala":[1600,1],"hero-1":[1600,1],"hero-2":[1600,1],"hero-3":[1600,1],"hero-4":[2000,1],"ig-1":[600,0],"ig-2":[600,0],"ig-3":[600,0],"ig-4":[600,0],"ig-5":[600,0],"ig-6":[600,0],"ig-7":[600,0],"ig-8":[600,0],"ig-9":[600,0],"kogui-1":[1600,1],"kogui-2":[1400,1],"kogui-3":[1400,1],"kogui-4":[800,0],"kogui-5":[852,0],"mn-cafe":[800,0],"mn-carta":[933,0],"mn-chef":[800,0],"mn-cocina":[800,0],"mn-coctel":[800,0],"mn-mesa":[1200,0],"mn-plato1":[800,0],"mn-plato2":[800,0],"mn-plato3":[800,0],"mn-plato4":[800,0],"mn-terraza":[2000,1],"nasa-1":[1600,1],"nasa-2":[1400,1],"nasa-3":[1400,1],"nasa-4":[800,0],"nasa-5":[1400,1],"pijao-1":[1600,1],"pijao-2":[1400,1],"pijao-3":[1400,1],"pijao-4":[1400,1],"pijao-5":[1400,1],"pz-banco":[1000,0],"pz-ceramica":[667,0],"pz-chinchorro":[667,0],"pz-escalera":[667,0],"pz-lampara":[667,0],"pz-tapete":[667,0],"tukano-1":[1800,1],"tukano-2":[1400,1],"tukano-3":[1400,1],"tukano-4":[1400,1],"tukano-5":[1400,1],"tule-1":[1600,1],"tule-2":[1400,1],"tule-3":[1400,1],"tule-4":[800,0],"tule-5":[1400,1],"uitoto-1":[1600,1],"uitoto-2":[1400,1],"uitoto-3":[1400,1],"uitoto-4":[1400,1],"uitoto-5":[1400,1],"wayu-1":[1600,1],"wayu-2":[1400,1],"wayu-3":[1400,1],"wayu-4":[1400,1],"wayu-5":[800,0]};
 const SZ = {"pz-chinchorro":[44,29],"pz-lampara":[44,29],"mn-cafe":[68,21],"pz-ceramica":[44,29],"concept-tejido":[100,10],"art-2":[82,29],"ig-2":[43,10],"pz-tapete":[100,8],"concept-chinchorro":[90,34],"concept-patio":[90,33],"wayu-1":[157,39],"wayu-2":[157,39],"wayu-3":[157,39],"wayu-4":[157,39],"wayu-5":[157,39],"kogui-1":[157,39],"kogui-2":[157,39],"kogui-3":[157,39],"kogui-4":[157,39],"kogui-5":[157,39],"tule-1":[157,39],"tule-2":[157,39],"tule-3":[157,39],"tule-4":[157,39],"tule-5":[157,39],"nasa-1":[157,39],"nasa-2":[157,39],"nasa-3":[157,39],"nasa-4":[157,39],"nasa-5":[157,39],"pijao-1":[157,39],"pijao-2":[157,39],"pijao-3":[157,39],"pijao-4":[157,39],"pijao-5":[157,39],"tukano-1":[157,39],"tukano-2":[157,39],"tukano-3":[157,39],"tukano-4":[157,39],"tukano-5":[157,39],"uitoto-1":[157,39],"uitoto-2":[157,39],"uitoto-3":[157,39],"uitoto-4":[157,39],"uitoto-5":[157,39],"art-3":[82,54],"art-6":[109,45],"art-4":[90,32],"art-1":[90,46],"art-5":[69,29],"art-7":[90,18],"art-8":[69,20],"pz-escalera":[82,54],"gal-libros":[102,35],"mn-carta":[89,38],"mn-plato1":[137,42],"mn-chef":[135,45],"mn-plato2":[137,42],"mn-terraza":[135,45],"mn-plato3":[137,42],"mn-coctel":[135,45],"ev-mesa":[234,90],"ev-buyout":[234,90],"ev-terraza":[234,90],"br-celosia":[200,62],"br-jardin":[200,62],"br-calle":[200,62],"ig-1":[43,15],"ig-3":[43,15],"ig-4":[43,15],"ig-5":[43,15],"ig-6":[43,15],"ig-7":[43,15],"ig-8":[43,15],"ig-9":[43,15]};
 const srcset = (n, ext) => (IM[n] && IM[n][1] ? `img/${n}-m.${ext} 1200w, ` : '') + `img/${n}.${ext} ${IM[n] ? IM[n][0] : 2000}w`;
 const pic = (n, attrs = '', big) => {
@@ -218,6 +218,7 @@ const openWA = (text) => {
 
 /* ---------- render ---------- */
 let sFilter = 'all';
+const TOUCH = matchMedia('(hover: none), (pointer: coarse)').matches; // celular y tablet: sin efectos de mouse
 function renderSuites() {
   $('#sFilter').innerHTML = FILTERS.map(([k, l]) => `<button type="button" class="sfilter__b${k === sFilter ? ' is-on' : ''}" data-f="${k}">${t(l)}</button>`).join('');
   $('#suitesGrid').innerHTML = SUITES.map((s, i) => s.soon ? `
@@ -234,7 +235,7 @@ function renderSuites() {
       <div class="scard__media">
         <span class="scard__num">${String(i + 1).padStart(2, '0')}</span>
         ${CHIP[s.type] ? `<span class="scard__chip">${t(CHIP[s.type])}</span>` : ''}
-        ${[1, 2, 3, 4, 5].map((n) => pic(`${s.id}-${n}`, `alt="${n === 1 ? `Suite ${s.name}` : ''}" loading="lazy" decoding="async"${n === 1 ? ' class="is-on"' : ''}`)).join('')}
+        ${(TOUCH ? [1] : [1, 2, 3, 4, 5]).map((n) => pic(`${s.id}-${n}`, `alt="${n === 1 ? `Suite ${s.name}` : ''}" loading="lazy" decoding="async" fetchpriority="low"${n === 1 ? ' class="is-on"' : ''}`)).join('')}
         <span class="scard__dots">${[0, 1, 2, 3, 4].map((n) => `<i${n ? '' : ' class="is-on"'}></i>`).join('')}</span>
       </div>
       <h3 class="scard__name">${s.name}</h3>
@@ -255,17 +256,21 @@ function goSuite(i) {
 }
 function mobileCount() {
   const g = $('#suitesGrid'); if (g.dataset.cnt) return; g.dataset.cnt = 1;
-  g.addEventListener('scroll', () => {
-    if (innerWidth >= 900) return;
-    const mid = g.scrollLeft + g.clientWidth / 2; let best = 0, bd = 1e9;
-    [...g.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
-    $('#suitesN').textContent = String(best + 1).padStart(2, '0');
-    $('#suitesBar').style.transform = `scaleX(${(best + 1) / g.children.length})`;
-  }, { passive: true });
+  // Una lectura por cuadro y solo se escribe cuando cambia de suite: medir en cada evento trababa el gesto.
+  const num = $('#suitesN'), bar = $('#suitesBar'); let on = 0, wait = false;
+  const paint = () => {
+    wait = false;
+    const n = g.children.length, max = g.scrollWidth - g.clientWidth; if (innerWidth >= 900 || !n || max <= 0) return;
+    const best = Math.round(Math.min(1, Math.max(0, g.scrollLeft / max)) * (n - 1));
+    if (best === on) return; on = best;
+    num.textContent = String(best + 1).padStart(2, '0');
+    bar.style.transform = `scaleX(${(best + 1) / n})`;
+  };
+  g.addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(paint); } }, { passive: true });
 }
 function cardSlides() {
   mobileCount();
-  if (!matchMedia('(hover: hover)').matches) return;
+  if (TOUCH) return;
   $$('#suitesGrid .scard:not(.scard--soon)').forEach((c) => {
     const imgs = $$('.scard__media img', c), dots = $$('.scard__dots i', c); let k = 0, tm;
     const show = (n) => { imgs[k].classList.remove('is-on'); dots[k].classList.remove('is-on'); k = n; imgs[k].classList.add('is-on'); dots[k].classList.add('is-on'); };
@@ -393,10 +398,18 @@ function hero() {
   if (heroOn) return; heroOn = true;
   const slides = $$('.hero__slide'), dots = $$('.hero__dots i');
   let i = 0;
+  // cada foto se pide un turno antes de mostrarse: al abrir, la conexión es para la primera
+  const load = (s) => { if (s && s.dataset.img && !s.firstChild) s.innerHTML = pic(s.dataset.img, 'alt="" decoding="async" fetchpriority="low"', true); };
+  const ready = (s) => { const im = $('img', s); return !im || (im.complete && im.naturalWidth > 0); };
+  const soon = () => setTimeout(() => load(slides[1]), 1200);
+  document.readyState === 'complete' ? soon() : addEventListener('load', soon, { once: true });
   setInterval(() => {
+    if (slides[i].closest('.is-away')) return; // portada fuera de pantalla
+    const nx = slides[(i + 1) % slides.length]; load(nx);
+    if (!ready(nx)) return; // aún no llega: se queda la actual, nunca un cuadro vacío
     slides[i].classList.remove('is-active'); dots[i]?.classList.remove('is-active');
     i = (i + 1) % slides.length;
-    slides[i].classList.add('is-active');
+    slides[i].classList.add('is-active'); load(slides[(i + 1) % slides.length]);
     if (dots[i]) { void dots[i].offsetWidth; dots[i].classList.add('is-active'); }
   }, 6000);
 }
@@ -707,13 +720,11 @@ let started = false;
 const start = () => {
   if (started) return; started = true;
   $('#loader').classList.add('is-done'); document.body.classList.add('is-loaded'); hero(); document.dispatchEvent(new Event('sui:ready'));
-  // el resto de fotos de la portada y los videos, cuando ya se ve la página
-  $$('.hero__slide[data-img]').forEach((s) => { s.innerHTML = pic(s.dataset.img, 'alt="" decoding="async"', true); });
 };
 const first = $('.hero__slide.is-active img');
-if (!first || first.complete) setTimeout(start, 250);
-else first.addEventListener('load', () => setTimeout(start, 250), { once: true }), first.addEventListener('error', () => start(), { once: true });
-setTimeout(start, 2600);
+if (!first || first.complete) setTimeout(start, 120);
+else first.addEventListener('load', () => setTimeout(start, 120), { once: true }), first.addEventListener('error', () => start(), { once: true });
+setTimeout(start, 900); // si la foto demora, se entra con su vista previa suave
 // fondos de sección: se piden cuando la sección se acerca
 const bgs = $$('[data-lazybg]');
 const setBg = (el) => { const r = el.getBoundingClientRect(); const px = Math.max(r.width, r.height * 1.5) * (devicePixelRatio || 1); el.style.setProperty(el.dataset.bgvar || '--img', `url(${best(el.dataset.lazybg, px)})`); };
@@ -721,8 +732,31 @@ if ('IntersectionObserver' in window) {
   const bio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { setBg(e.target); bio.unobserve(e.target); } }), { rootMargin: '800px 0px' });
   avifReady.then(() => bgs.forEach((el) => bio.observe(el)));
 } else bgs.forEach(setBg);
+// fotos listas antes de verse: se piden y se abren de a una, unas dos pantallas antes, para que no frenen el scroll
+if ('IntersectionObserver' in window) {
+  const jobs = new Map(); let queue = Promise.resolve();
+  const open = (im) => { im.loading = 'eager'; queue = queue.then(() => Promise.race([im.decode ? im.decode().catch(() => {}) : 0, new Promise((r) => setTimeout(r, 1500))])); };
+  const pre = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; pre.unobserve(e.target); (jobs.get(e.target) || []).forEach(open); jobs.delete(e.target); }), { rootMargin: '1600px 0px' });
+  const watch = () => $$('main img[loading="lazy"], .footer img[loading="lazy"]').forEach((im) => {
+    if (im.dataset.pre || (im.closest('.scard__media') && !im.classList.contains('is-on'))) return; im.dataset.pre = 1;
+    const at = im.closest('.suites__grid, .mn__row, .zoomin') || im; // en un carrusel se preparan todas juntas
+    jobs.has(at) ? jobs.get(at).push(im) : jobs.set(at, [im]); pre.observe(at);
+  });
+  const go = () => setTimeout(() => { watch(); document.addEventListener('sui:rendered', watch); }, 400); // primero la portada
+  document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+}
+// lo que no se ve no se anima
+if ('IntersectionObserver' in window) {
+  const away = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-away', !e.isIntersecting)), { rootMargin: '120px 0px' });
+  $$('main > *, .footer').forEach((el) => away.observe(el));
+}
 // videos: se cargan y reproducen solo cuando están cerca de verse
 const vids = $$('video.js-lazyvid');
+const setPoster = (v) => { if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } };
+if ('IntersectionObserver' in window) {
+  const pio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { setPoster(e.target); pio.unobserve(e.target); } }), { rootMargin: '1200px 0px' });
+  vids.forEach((v) => pio.observe(v));
+} else vids.forEach(setPoster);
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
