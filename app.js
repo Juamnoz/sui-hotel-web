@@ -504,7 +504,7 @@ function suiteModalUI() {
   g.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) smShow(smK + (dx < 0 ? 1 : -1)); x0 = null; });
   const toBooker = (then) => {
     closeModal(m);
-    if (innerWidth <= 720) $('#reservar').classList.add('is-open');
+    if (innerWidth <= 720) openBooker();
     else { const f = $('#reservar'); if (!f.classList.contains('is-dock')) window.lenis ? lenis.scrollTo(0, { duration: 1 }) : scrollTo({ top: 0, behavior: 'smooth' }); }
     setTimeout(then, innerWidth <= 720 ? 60 : 450);
   };
@@ -595,7 +595,7 @@ function booking() {
     let left = mode === 'guests' ? field.left : r.left; left = Math.max(12, Math.min(left, innerWidth - w - 12));
     pk.style.left = left + 'px';
     const h = pk.offsetHeight, below = innerHeight - r.bottom, up = below < h + 20 && r.top > below;
-    pk.style.top = (up ? r.top - h - 10 : r.bottom + 10) + 'px';
+    pk.style.top = Math.max(12, Math.min(up ? r.top - h - 10 : r.bottom + 10, innerHeight - h - 12)) + 'px'; // nunca se sale de la pantalla
     pk.classList.toggle('is-up', up);
   }
 
@@ -638,6 +638,7 @@ function booking() {
   addEventListener('scroll', () => mode && place(), { passive: true });
   addEventListener('resize', () => mode && (render(), place()));
   window.suiPickerSync = () => { sync(); if (mode) render(); };
+  window.suiClosePicker = close;
   window.suiOpenPicker = (m) => { open(m); };
 
   form.addEventListener('submit', (e) => {
@@ -657,7 +658,7 @@ function bind() {
   $$('.lang__btn').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
   document.addEventListener('click', (e) => {
-    const res = e.target.closest('.scard__res'); if (res) { e.preventDefault(); e.stopPropagation(); if (innerWidth <= 720) $('#reservar').classList.add('is-open'); return setTimeout(() => window.suiOpenPicker?.('in'), 30); }
+    const res = e.target.closest('.scard__res'); if (res) { e.preventDefault(); e.stopPropagation(); if (innerWidth <= 720) openBooker(); return setTimeout(() => window.suiOpenPicker?.('in'), 30); }
     const fb = e.target.closest('.sfilter__b'); if (fb) { sFilter = fb.dataset.f; $$('.sfilter__b').forEach((b) => b.classList.toggle('is-on', b === fb)); markFilter(); const idx = sFilter === 'all' ? 0 : SUITES.findIndex((s) => s.type === sFilter); return goSuite(Math.max(0, idx)); }
     const card = e.target.closest('.scard:not(.scard--soon)'); if (card) return openSuite(+card.dataset.suite);
     const wa = e.target.closest('.js-wa'); if (wa) { e.preventDefault(); $('#wa').classList.remove('is-open'); return openWA(t(WA_MSG[wa.dataset.wa])); }
@@ -703,12 +704,29 @@ function bind() {
 }
 
 /* ---------- motor en celular: hoja que sube ---------- */
+// vive dentro de la portada, que se mueve y se desvanece al bajar: para verse desde cualquier sección, sale al body mientras está abierta
+let bookerHome = null; const bookerBack = document.createElement('div');
+function openBooker() {
+  const form = $('#reservar');
+  if (form.parentElement !== document.body) { bookerHome = document.createComment('reserva'); form.replaceWith(bookerHome); document.body.appendChild(form); }
+  form.classList.add('is-open'); bookerBack.classList.add('is-on');
+}
+function closeBooker() {
+  const form = $('#reservar'); if (!form.classList.contains('is-open')) return;
+  form.classList.remove('is-open'); bookerBack.classList.remove('is-on'); window.suiClosePicker?.();
+  if (bookerHome) { bookerHome.replaceWith(form); bookerHome = null; }
+}
 function mobileBooker() {
   const form = $('#reservar');
-  const open = (e) => { if (innerWidth > 720) return; e?.preventDefault(); form.classList.add('is-open'); };
+  const open = (e) => { if (innerWidth > 720) return; e?.preventDefault(); openBooker(); };
   $('#openBooker')?.addEventListener('click', open);
   $$('.js-book').forEach((b) => b.addEventListener('click', open));
-  $('.booker__close')?.addEventListener('click', () => form.classList.remove('is-open'));
+  $('.booker__close')?.addEventListener('click', closeBooker);
+  // tocar fuera (con fondo propio, para no accionar lo que está detrás), Escape o girar el celular también la cierran
+  bookerBack.className = 'bookback'; document.body.appendChild(bookerBack);
+  bookerBack.addEventListener('click', () => { if (!document.body.classList.contains('pk-open')) closeBooker(); }); // con el calendario abierto, primero se cierra ese
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBooker(); });
+  addEventListener('resize', () => { if (innerWidth > 720) closeBooker(); });
 }
 
 /* ---------- arranque ---------- */

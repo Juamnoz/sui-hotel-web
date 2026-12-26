@@ -755,6 +755,7 @@ body{background:transparent}
   .hero__dots{display:none}
   .booker.is-open{display:grid!important;position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;z-index:120;background:rgba(28,30,28,.94);padding:44px 10px 10px;animation:sheetIn .45s var(--ease)}
   .booker.is-open .booker__close{display:block;position:absolute;top:6px;right:12px;font-size:30px;line-height:1;color:var(--bone);background:none;border:0}
+  .booker.is-open{color:var(--bone);border:1px solid rgba(224,225,221,.18);margin:0;max-width:none;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
   .booker.is-dock{display:none}
   @keyframes sheetIn{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
   .claim__stage{height:auto;min-height:0;padding:110px 20px 150px}
@@ -1359,3 +1360,11 @@ picture{display:contents}
 /* el menú de WhatsApp cerrado no se ve, pero su caja tapaba las suites y se quedaba con el toque */
 .wa{pointer-events:none}
 .wa__btn,.wa.is-open .wa__panel{pointer-events:auto}
+
+/* fondo de la hoja de reserva en celular */
+@media (max-width:720px){
+  .booker.is-open .booker__perk{color:rgba(224,225,221,.8)}
+  .booker.is-open .booker__go,.booker.is-open .booker__go:hover{background:var(--bone);color:var(--ink)}
+}
+.bookback{position:fixed;inset:0;z-index:205;background:rgba(28,30,28,.4);opacity:0;visibility:hidden;cursor:pointer;transition:opacity .3s,visibility .3s}
+.bookback.is-on{opacity:1;visibility:visible}
