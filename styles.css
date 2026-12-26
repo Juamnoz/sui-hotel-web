@@ -1355,3 +1355,7 @@ picture{display:contents}
   .scard__dots{display:none}
   .scard__res:hover{transform:none}
 }
+
+/* el menú de WhatsApp cerrado no se ve, pero su caja tapaba las suites y se quedaba con el toque */
+.wa{pointer-events:none}
+.wa__btn,.wa.is-open .wa__panel{pointer-events:auto}
