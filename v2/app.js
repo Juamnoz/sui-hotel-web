@@ -1,7 +1,12 @@
 /* SUI · Hotel de Diseño — versión 2 */
 (() => {
 'use strict';
-const CONFIG = { whatsapp: '573113241349', cloudbeds: 'I0ZuHX', instagram: '' }; // Instagram: falta la cuenta
+const CONFIG = { whatsapp: '573113241349', cloudbeds: 'I0ZuHX', instagram: '', // Instagram: falta la cuenta
+  google: { rating: '', count: '' } }; // calificación y número de reseñas reales, por confirmar
+// datos de cada suite que entrega el hotel; mientras falten, la tarjeta lo dice. Ej.: wayu: { work: 'Obra', artist: 'Artista', m2: 28 }
+const WORKS = {};
+const CONCEPT = [['concept-chinchorro', { es: 'Süi: chinchorro, hamaca en wayuunaiki.', en: 'Süi: hammock, in the Wayuunaiki language.' }], ['mn-cafe', { es: 'Tinto de caspete, servido en barro.', en: 'Caspete coffee, served in clay.' }], ['pz-lampara', { es: 'Lámpara Garza, fibra y metal.', en: 'Garza lamp, fiber and metal.' }], ['pz-ceramica', { es: 'Platos de barro bruñido.', en: 'Burnished clay plates.' }], ['concept-luz', { es: 'La escalera de la casa.', en: 'The staircase of the house.' }]];
+const TALLER = [['art-1', { es: 'Artista en su taller', en: 'Artist in the studio' }], ['art-2', { es: 'Vasija de corteza', en: 'Bark vessel' }], ['art-4', { es: 'Escultura de color', en: 'Color sculpture' }], ['art-3', { es: 'Piezas colgadas en el taller', en: 'Pieces hanging in the studio' }], ['art-5', { es: 'En el taller', en: 'In the studio' }], ['art-6', { es: 'Trabajo a mano', en: 'Handwork' }], ['art-7', { es: 'Interior del taller', en: 'Inside the studio' }], ['art-8', { es: 'Herramientas', en: 'Tools' }]];
 
 /* ---------- fotos: [ancho, tiene versión -m de 1200] ---------- */
 const IM = {"gal-cover-soft":[960,0],"art-7-soft":[480,0],"amen-bano":[1200,0],"amen-cafe":[667,0],"amen-minibar":[1000,0],"amen-toalla":[1200,0],"art-1":[933,0],"art-2":[933,0],"art-3":[800,0],"art-4":[800,0],"art-5":[933,0],"art-6":[800,0],"art-7":[933,0],"art-8":[800,0],"br-calle":[2000,1],"br-celosia":[1800,1],"br-jardin":[1600,1],"br-verde":[800,0],"concept-chinchorro":[933,0],"concept-luz":[933,0],"concept-patio":[1600,1],"concept-tejido":[800,0],"ev-buyout":[1600,1],"ev-corp":[1600,1],"ev-mesa":[1600,1],"ev-terraza":[1800,1],"footer":[1026,0],"gal-cover":[2000,1],"gal-libros":[1600,1],"gal-mueble":[1600,1],"gal-sala":[1600,1],"hero-1":[1600,1],"hero-2":[1600,1],"hero-3":[1600,1],"hero-4":[2000,1],"ig-1":[600,0],"ig-2":[600,0],"ig-3":[600,0],"ig-4":[600,0],"ig-5":[600,0],"ig-6":[600,0],"ig-7":[600,0],"ig-8":[600,0],"ig-9":[600,0],"kogui-1":[1600,1],"kogui-2":[1400,1],"kogui-3":[1400,1],"kogui-4":[800,0],"kogui-5":[852,0],"mn-cafe":[800,0],"mn-carta":[933,0],"mn-chef":[800,0],"mn-cocina":[800,0],"mn-coctel":[800,0],"mn-mesa":[1200,0],"mn-plato1":[800,0],"mn-plato2":[800,0],"mn-plato3":[800,0],"mn-plato4":[800,0],"mn-terraza":[2000,1],"nasa-1":[1600,1],"nasa-2":[1400,1],"nasa-3":[1400,1],"nasa-4":[800,0],"nasa-5":[1400,1],"pijao-1":[1600,1],"pijao-2":[1400,1],"pijao-3":[1400,1],"pijao-4":[1400,1],"pijao-5":[1400,1],"pz-banco":[1000,0],"pz-ceramica":[667,0],"pz-chinchorro":[667,0],"pz-escalera":[667,0],"pz-lampara":[667,0],"pz-tapete":[667,0],"tukano-1":[1800,1],"tukano-2":[1400,1],"tukano-3":[1400,1],"tukano-4":[1400,1],"tukano-5":[1400,1],"tule-1":[1600,1],"tule-2":[1400,1],"tule-3":[1400,1],"tule-4":[800,0],"tule-5":[1400,1],"uitoto-1":[1600,1],"uitoto-2":[1400,1],"uitoto-3":[1400,1],"uitoto-4":[1400,1],"uitoto-5":[1400,1],"wayu-1":[1600,1],"wayu-2":[1400,1],"wayu-3":[1400,1],"wayu-4":[1400,1],"wayu-5":[800,0]};
@@ -107,22 +112,51 @@ const toast = (msg) => { const el = $('#toast'); el.textContent = msg; el.classL
 const openWA = (text) => window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 // abre una ventana sin dejar seleccionada la ×: el foco queda en la ventana misma
 const show = (d) => { d.tabIndex = -1; if (!d.open) d.showModal(); d.focus({ preventScroll: true }); };
-const num = (i) => `1/${i + 1}`;
+const num = (i) => `Suite ${i + 1}`;
 
 /* ---------- contenido ---------- */
 function render() {
-  $('#works').innerHTML = SUITES.map((s, i) => `<li class="work">
-    ${s.soon ? `<div class="work__soon">${L('Próximamente', 'Coming soon')}</div>` : `<button type="button" class="work__open" data-suite="${i}" aria-label="${L('Ver suite', 'View suite')} ${s.name}"><figure class="fade">${pic(`${s.id}-${COVER[s.id]}`, '(max-width:760px) 92vw, (max-width:1100px) 90vw, 46vw', `Suite ${s.name}`)}</figure></button>`}
-    <div class="work__cap"><span class="work__n">${num(i)}</span><h3>${s.name}</h3></div>
-    <p class="work__d">${t(TYPE[s.type])}${s.soon ? '' : ` · ${t(s.facts.bed).replace(' ', '&nbsp;')} · ${s.facts.guests}&nbsp;${L('personas', 'guests')}`}</p>
-    ${s.soon ? '' : `<div class="links"><button type="button" class="link" data-suite="${i}">${L('Ver suite', 'View suite')}</button><button type="button" class="link link--soft" data-book data-for="${s.name}">${L('Reservar', 'Book')}</button></div>`}</li>`).join('');
-  $('#pieces').innerHTML = SHOP.map((p) => `<li><figure class="fade">${pic(p.img, '(max-width:760px) 46vw, 30vw', t(p.name))}</figure>
+  $('#pieces').innerHTML = SHOP.map((p, k) => `<li><figure class="fade"><button type="button" class="zoom" data-gal="piezas" data-full="${k}" aria-label="${L('Ver en grande', 'View larger')}: ${t(p.name)}">${pic(p.img, '(max-width:760px) 46vw, 30vw', t(p.name))}</button></figure>
     <h4>${t(p.name)}</h4><p>${p.author}, ${p.origin}<br>${t(p.tech)}<br>${p.stock === 1 ? L('Pieza única', 'One of a kind') : L(`Quedan ${p.stock}`, `${p.stock} left`)}</p>
     <div class="pieces__row"><span>${p.price}</span><button type="button" class="link link--soft" data-piece="${t(p.name)}">${L('Lo quiero', 'I want it')}</button></div></li>`).join('');
-  $('#agendaList').innerHTML = AGENDA.map((a) => `<li><time>${a.d} ${t(a.m).toLowerCase()}</time><div><h4>${t(a.title)}</h4><p>${t(a.info)}</p></div><button type="button" class="link link--soft" data-event="${t(a.title)}">${L('Reservar cupo', 'Save a spot')}</button></li>`).join('');
-  $('#dishes').innerHTML = DISHES.map((d) => `<li><figure class="fade">${pic(d.img, '(max-width:760px) 46vw, 23vw', t(d.name))}</figure><h3>${t(d.name)}</h3><p>${t(d.desc)}</p></li>`).join('');
+  $('#agendaList').innerHTML = AGENDA.map((a) => `<li><time>${a.d} ${t(a.m).toLowerCase()}</time><div><h4>${t(a.title)}</h4><p>${t(a.info)}</p></div><button type="button" class="btn btn--line btn--s" data-event="${t(a.title)}">${L('Reservar cupo', 'Save a spot')}</button></li>`).join('');
+  $('#dishes').innerHTML = DISHES.map((d) => `<li><figure class="fade">${pic(d.img, '(max-width:760px) 46vw, 23vw', t(d.name))}</figure><h4>${t(d.name)}</h4><p>${t(d.desc)}</p></li>`).join('');
   $('#quotes').innerHTML = REVIEWS.slice(0, 3).map((r) => `<li><blockquote>${t(r.q)}</blockquote><p class="note">${r.who}, ${r.from} · ${L('Texto de ejemplo', 'Sample text')}</p></li>`).join('');
-  spots(); fades(); sync();
+  $('#cGal').innerHTML = `<ul data-photos id="cPhotos">${CONCEPT.map(([n, c], k) => `<li><button type="button" class="zoom" data-gal="concept" data-full="${k}" aria-label="${L('Ver en pantalla completa', 'View full screen')}: ${t(c)}">${pic(n, '(max-width:760px) 92vw, 46vw', t(c))}</button><p class="cap">${t(c)}</p></li>`).join('')}</ul>${pagerHTML()}`;
+  pager($('#cGal'));
+  $('#rating').innerHTML = CONFIG.google.rating ? `<b>${CONFIG.google.rating}</b> ${CONFIG.google.count} ${L('reseñas en Google', 'Google reviews')}` : L('Calificación de Google por conectar', 'Google rating to be connected');
+  works(); spots(); fades(); sync(); near();
+}
+/* suites: una fila horizontal, con filtro */
+let type = 'all';
+const bed = (s) => (s.facts.bed.es === 'King' ? L('Cama King', 'King bed') : t(s.facts.bed)).replace(/ /g, '&nbsp;');
+function works() {
+  const ul = $('#works');
+  ul.innerHTML = SUITES.map((s, i) => { if (type !== 'all' && s.type !== type) return ''; const w = WORKS[s.id]; return `<li class="work">
+    ${s.soon ? `<div class="work__soon">${L('Fotos próximamente', 'Photos coming soon')}</div>` : `<button type="button" class="work__open" data-suite="${i}" aria-label="${L('Ver', 'View')} ${num(i)}, ${s.name}"><figure>${pic(`${s.id}-${COVER[s.id]}`, '(max-width:760px) 130vw, (max-width:1100px) 90vw, 46vw', `${num(i)}, ${s.name}`)}</figure></button>`}
+    <h3>${num(i)}</h3><p class="work__name">${s.name}</p>
+    <p class="work__d">${w ? `${w.work} · ${w.artist}` : L('Obra y artista por confirmar', 'Work and artist to be confirmed')}<br>${s.soon ? L('Cama por confirmar', 'Bed to be confirmed') : bed(s)} · ${L(`Hasta&nbsp;${s.facts.guests}&nbsp;personas`, `Up&nbsp;to&nbsp;${s.facts.guests}&nbsp;guests`)}${w?.m2 ? ` · ${w.m2}&nbsp;m²` : ''}</p>
+    ${s.soon ? '' : `<div class="work__go"><button type="button" class="btn btn--s" data-book data-for="${s.name}">${L('Reservar', 'Book')}</button><button type="button" class="link" data-suite="${i}">${L('Ver suite', 'View suite')}</button></div>`}</li>`; }).join('');
+  ul.scrollLeft = 0; worksAt();
+}
+const step = () => { const [a, b] = $('#works').children; return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth; };
+function worksAt() {
+  const ul = $('#works'), n = ul.children.length, per = Math.max(1, Math.floor((ul.clientWidth + 40) / step())), end = ul.scrollLeft >= ul.scrollWidth - ul.clientWidth - 4;
+  const a = end ? Math.max(1, n - per + 1) : Math.round(ul.scrollLeft / step()) + 1, b = Math.min(n, a + per - 1);
+  $('#worksNav').hidden = per >= n;
+  $('#worksN').textContent = `${a === b ? a : `${a}–${b}`} ${L('de', 'of')} ${n}`;
+  $('[data-move="-1"]').disabled = ul.scrollLeft < 4; $('[data-move="1"]').disabled = end;
+}
+{ let wait = false; const go = () => { if (!wait) { wait = true; requestAnimationFrame(() => { wait = false; worksAt(); }); } };
+  $('#works').addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); }
+// las fotos de las filas que se deslizan se cargan al acercarse, para que no aparezcan vacías al pasar
+let nio;
+function near() {
+  const load = (el) => $$('img', el).forEach((x) => { x.loading = 'eager'; });
+  if (!('IntersectionObserver' in window)) return [$('#works'), $('#cPhotos')].forEach(load);
+  nio?.disconnect();
+  nio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { load(e.target); nio.unobserve(e.target); } }), { rootMargin: '700px 0px' });
+  [$('#works'), $('#cPhotos')].forEach((e) => nio.observe(e));
 }
 let cat = 'all';
 function spots() {
@@ -156,7 +190,8 @@ const loc = () => L('es-CO', 'en-US');
 const fmt = (d) => { if (!d) return '—'; const s = new Intl.DateTimeFormat(loc(), { weekday: 'short', day: 'numeric', month: 'short' }).format(d).replace(/[.,]/g, '').replace(' de ', ' '); return s[0].toUpperCase() + s.slice(1); };
 const people = () => `${B.guests} ${B.guests === 1 ? L('huésped', 'guest') : L('huéspedes', 'guests')}`;
 function sync() {
-  $('[data-out=in]').textContent = fmt(B.in); $('[data-out=out]').textContent = fmt(B.out); $('[data-out=guests]').textContent = people();
+  const put = (k, v) => $$(`[data-out=${k}]`).forEach((e) => { e.textContent = v; });
+  put('in', fmt(B.in)); put('out', fmt(B.out)); put('guests', people());
 }
 function month(m) {
   const n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), lead = (m.getDay() + 6) % 7;
@@ -173,7 +208,7 @@ function drawBook() {
   const two = innerWidth > 760, nights = B.in && B.out ? Math.round((B.out - B.in) / 864e5) : 0;
   $('#bookIn').innerHTML = `<button type="button" class="x" data-close aria-label="${L('Cerrar', 'Close')}"></button>
     <p class="label">${L('Tu estadía', 'Your stay')}</p>
-    <h3 class="big">${B.suite ? `Suite ${B.suite}` : L('Elige tus fechas.', 'Choose your dates.')}</h3>
+    <h3 class="big">${B.suite ? `${num(SUITES.findIndex((s) => s.name === B.suite))}, ${B.suite}` : L('Elige tus fechas.', 'Choose your dates.')}</h3>
     ${B.suite ? `<p class="note">${L('La eliges en el siguiente paso, al ver la disponibilidad.', 'You pick it in the next step, with availability.')}</p>` : ''}
     <div class="bk__sel">
       <button type="button" data-step="in"${B.step === 'in' ? ' class="on"' : ''}><span>${L('Llegada', 'Check-in')}</span><b>${fmt(B.in)}</b></button>
@@ -223,13 +258,13 @@ function openRoom(i) {
     <ul class="room__photos" data-photos>${order.map((n, k) => `<li><button type="button" data-full="${k}" aria-label="${L('Ver en pantalla completa: foto', 'View full screen: photo')} ${k + 1}">${pic(`${s.id}-${n}`, '(max-width:760px) 190vw, 62vw', `Suite ${s.name}, ${L('foto', 'photo')} ${k + 1}`)}</button></li>`).join('')}</ul>
     ${pagerHTML()}
     <div class="room__info"><div class="room__stick">
-      <p class="label">Suite ${num(i)}</p><h2>${s.name}</h2><p class="body">${t(s.phrase)}</p>
+      <p class="label">Suites</p><h2>${num(i)}</h2><p class="room__name">${s.name}</p><p class="body">${t(s.phrase)}</p>
       <ul class="facts"><li><span>${L('Tipo', 'Type')}</span>${t(TYPE[s.type])}</li><li><span>${L('Cama', 'Bed')}</span>${t(s.facts.bed)}</li><li><span>${L('Huéspedes', 'Guests')}</span>${s.facts.guests}</li><li><span>${L('Baño', 'Bathroom')}</span>${L('Privado', 'Private')}</li></ul>
       <div class="room__go"><button type="button" class="btn" data-book data-for="${s.name}">${L('Reservar esta suite', 'Book this suite')}</button></div>
       <div class="room__pz"><p class="label">${L('Piezas de esta suite', 'Pieces in this suite')}</p><ul>${s.pieces.map((k) => `<li>${pic(PIECES[k].img, '120px')}${t(PIECES[k])}</li>`).join('')}</ul></div>
-      <nav class="room__nav" aria-label="${L('Otras suites', 'Other suites')}"><button type="button" data-suite="${prev}"><span>${L('Anterior', 'Previous')}</span>${SUITES[prev].name}</button><button type="button" data-suite="${next}"><span>${L('Siguiente', 'Next')}</span>${SUITES[next].name}</button></nav>
+      <nav class="room__nav" aria-label="${L('Otras suites', 'Other suites')}"><button type="button" data-suite="${prev}"><span>${L('Anterior', 'Previous')}</span>${num(prev)}, ${SUITES[prev].name}</button><button type="button" data-suite="${next}"><span>${L('Siguiente', 'Next')}</span>${num(next)}, ${SUITES[next].name}</button></nav>
     </div></div></div>`;
-  const d = $('#room'); show(d); d.scrollTop = 0; gallery = { id: s.id, name: s.name, order }; pager(d);
+  const d = $('#room'); show(d); d.scrollTop = 0; gallery = { root: d, items: order.map((n) => [`${s.id}-${n}`, `${num(i)}, ${s.name}`]) }; pager(d);
 }
 
 // paginación de fotos: se lee del deslizamiento, así dedo y flechas dicen lo mismo
@@ -248,17 +283,22 @@ function pager(root) {
 }
 
 /* ---------- foto en pantalla completa: entera, sin recorte ---------- */
-let gallery = { id: '', name: '', order: [] };
+let gallery = { root: null, items: [] };
+const GAL = {
+  concept: () => ({ root: $('#cGal'), items: CONCEPT }), taller: () => ({ root: null, items: TALLER }),
+  piezas: () => ({ root: null, items: SHOP.map((p) => [p.img, `${t(p.name)}. ${p.author}`]) })
+};
+const caption = () => { $('.full__cap').textContent = t(gallery.items[$('#full').k][1]); };
 function openFull(k) {
   $('#fullIn').innerHTML = `<button type="button" class="x" data-close aria-label="${L('Cerrar', 'Close')}"></button>
-    <ul class="full__photos" data-photos>${gallery.order.map((n, i) => `<li>${pic(`${gallery.id}-${n}`, '(max-width:760px) 200vw, 100vw', `Suite ${gallery.name}, ${L('foto', 'photo')} ${i + 1}`)}</li>`).join('')}</ul><p class="full__tip">${L('Toca la foto para ampliarla', 'Tap the photo to enlarge it')}</p>${pagerHTML()}`;
+    <ul class="full__photos" data-photos>${gallery.items.map(([n, c], i) => `<li>${pic(n, '(max-width:760px) 200vw, 100vw', `${t(c)}, ${L('foto', 'photo')} ${i + 1}`)}</li>`).join('')}</ul><p class="full__cap"></p><p class="full__tip">${L('Toca la foto para ampliarla', 'Tap the photo to enlarge it')}</p>${pagerHTML()}`;
   const d = $('#full'); show(d);
-  const ul = $('[data-photos]', d); ul.scrollLeft = k * ul.clientWidth; pager(d);
+  const ul = $('[data-photos]', d); ul.scrollLeft = k * ul.clientWidth; pager(d); caption();
 }
 $('#full').addEventListener('close', () => { // la ficha queda en la misma foto que se estaba viendo
-  const ul = $('#room [data-photos]'); if (ul && $('#full').k >= 0) ul.scrollLeft = $('#full').k * ul.clientWidth;
+  const ul = gallery.root && $('[data-photos]', gallery.root); if (ul && $('#full').k >= 0) ul.scrollLeft = $('#full').k * ul.clientWidth;
 });
-$('#full').addEventListener('scroll', (e) => { if (!e.target.matches('[data-photos]')) return; const k = photoAt(e.target); if (k !== $('#full').k) { $('#full').k = k; if ($('#full .big')) small(); } }, true);
+$('#full').addEventListener('scroll', (e) => { if (!e.target.matches('[data-photos]')) return; const k = photoAt(e.target); if (k !== $('#full').k) { $('#full').k = k; caption(); if ($('#full .big')) small(); } }, true);
 // tocar la foto la agranda a toda la altura (se recorre con el dedo) y otro toque la devuelve; al pasar de foto se devuelve sola
 const small = () => { $$('#full .big').forEach((x) => x.classList.remove('big')); tip(); };
 const tip = () => { $('.full__tip').textContent = $('#full .big') ? L('Desliza para recorrerla · toca para reducirla', 'Swipe to look around · tap to shrink it') : L('Toca la foto para ampliarla', 'Tap the photo to enlarge it'); };
@@ -291,19 +331,22 @@ document.addEventListener('click', (e) => {
   if ((b = hit('[data-close]'))) return b.closest('dialog').close();
   if ((b = hit('#menu a'))) return $('#menu').close();
   if ((b = hit('[data-book]'))) return openBook(b.dataset.book, b.dataset.for);
-  if ((b = hit('[data-full]'))) { $('#full').k = +b.dataset.full; return openFull(+b.dataset.full); }
+  if ((b = hit('[data-full]'))) { if (b.dataset.gal) gallery = GAL[b.dataset.gal](); $('#full').k = +b.dataset.full; return openFull(+b.dataset.full); }
   if ((b = hit('[data-suite]'))) return openRoom(+b.dataset.suite);
   if ((b = hit('[data-wa]'))) return openWA(t(MSG[b.dataset.wa]));
   if ((b = hit('[data-piece]'))) return openWA(L(`Hola Sui Galerie, me interesa la pieza: ${b.dataset.piece}.`, `Hi Sui Galerie, I’m interested in: ${b.dataset.piece}.`));
   if ((b = hit('[data-event]'))) return openWA(L(`Hola Sui, quiero reservar un cupo para: ${b.dataset.event}.`, `Hi Sui, I’d like to save a spot for: ${b.dataset.event}.`));
   if ((b = hit('[data-quote]'))) { $('#quoteForm').elements.type.value = b.dataset.quote; return show($('#quote')); }
   if ((b = hit('[data-lang]'))) return setLang(b.dataset.lang);
+  if ((b = hit('[data-type]'))) { type = b.dataset.type; $$('[data-type]').forEach((x) => x.setAttribute('aria-pressed', x === b)); works(); return near(); }
+  if ((b = hit('[data-move]'))) { const ul = $('#works'); return ul.scrollBy({ left: b.dataset.move * step() * Math.max(1, Math.floor((ul.clientWidth + 40) / step())), behavior: 'smooth' }); }
   if ((b = hit('[data-cat]'))) { cat = b.dataset.cat; $$('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', x === b)); return spots(); }
   if (hit('[data-ig]')) return CONFIG.instagram ? window.open(CONFIG.instagram, '_blank', 'noopener') : toast(L('Instagram de Sui por confirmar', 'Sui Instagram to be confirmed'));
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !wa.hidden) { waOpen(false); $('#waBtn').focus(); } });
 $('#burger').addEventListener('click', () => show($('#menu')));
 $('#stayGo').addEventListener('click', goCloudbeds);
+$('#dockGo').addEventListener('click', goCloudbeds);
 $('#news').addEventListener('submit', (e) => { e.preventDefault(); toast(L('El newsletter aún no está conectado', 'The newsletter is not connected yet')); });
 $('#quoteForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -321,7 +364,14 @@ const slide = (n) => { // se crea y se abre un turno antes de mostrarse
   const d = document.createElement('div'); d.innerHTML = pic(n, '(max-width:760px) 290vw, 100vw');
   p = d.firstChild; p.dataset.n = n; $('img', p).loading = 'eager'; box.append(p); return p;
 };
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+if (new URLSearchParams(location.search).get('portada') === 'video') { // prueba: video en lugar de fotos
+  const v = document.createElement('video'), src = `../video/portada${innerWidth <= 760 ? '-m' : ''}`;
+  Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: !calm, poster: `${src}.webp`, src: `${src}.mp4` });
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+  box.replaceChildren(v); box.classList.add('film');
+  new IntersectionObserver(([e]) => { if (calm) return; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(box);
+} else if (!calm) {
   const start = () => setTimeout(() => {
     slide(PHOTOS[1]);
     setInterval(async () => {
@@ -340,8 +390,23 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // el botón de WhatsApp aparece al dejar atrás la portada: ahí no compite con Reservar
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe($('.hero'));
-  new IntersectionObserver(([e]) => { const on = !e.isIntersecting; if (!on) waOpen(false); $('#wa').hidden = !on; }).observe($('.stay'));
+  new IntersectionObserver(([e]) => { const on = !e.isIntersecting; if (!on) waOpen(false); $('#wa').hidden = !on; }).observe($('.hero'));
 } else $('#wa').hidden = false;
+
+// el menú no tiene fondo propio: toma el color de la sección que va pasando debajo
+if ('IntersectionObserver' in window) {
+  let hio; const header = $('.header'), TONES = ['hero', 'cream', 'bone', 'sand', 'ink'];
+  const tone = () => {
+    hio?.disconnect(); const y = Math.round(header.offsetHeight / 2);
+    hio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) header.dataset.tone = TONES.find((c) => e.target.classList.contains(c)) || 'paper'; }), { rootMargin: `-${y}px 0px -${innerHeight - y - 1}px 0px` });
+    $$('.hero,.stay,.sec,.foot').forEach((e) => hio.observe(e));
+  };
+  tone(); addEventListener('resize', tone);
+  // la reserva acompaña el recorrido: transparente sobre la portada, oscura al bajar, y se retira en el pie
+  new IntersectionObserver(([e]) => { $('#dock').classList.toggle('on', !e.isIntersecting); }).observe($('.foot'));
+  const dark = () => $('#dock').classList.toggle('dark', scrollY > 80);
+  dark(); addEventListener('scroll', dark, { passive: true });
+}
 
 let saved; try { saved = localStorage.getItem('sui-lang'); } catch (e) {}
 saved === 'en' ? setLang('en') : render();

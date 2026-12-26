@@ -11,14 +11,14 @@
 <link rel="preload" as="image" type="image/avif" imagesrcset="../img/hero-4-m.avif 1200w, ../img/hero-4.avif 2000w" imagesizes="(max-width:720px) 290vw, 100vw" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/LexendDeca-VariableFont_wght.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/CoreSansA35Light.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<header class="header">
+<header class="header" data-tone="hero">
   <div class="wrap header__in">
-    <a href="#inicio" class="header__logo" aria-label="SUI Hotel de Diseño"><img src="../img/logo-light.webp" alt=""></a>
+    <a href="#inicio" class="header__logo" aria-label="SUI Hotel de Diseño"><img class="lg" src="../img/logo-light.webp" alt=""><img class="dk" src="../img/logo-dark.webp" alt=""></a>
     <nav class="nav" aria-label="Principal">
       <a href="#suites">Suites</a>
       <a href="#galerie">Galerie</a>
@@ -57,17 +57,16 @@
 </div>
 
 <!-- 2. CONCEPTO -->
-<section class="sec bone" id="concepto">
+<section class="sec cream" id="concepto">
   <div class="wrap grid">
     <div class="concept__text">
       <p class="label">Sui generis</p>
       <h2 data-en="A country never fits on a postcard.">Un país nunca cabe en una postal.</h2>
       <p class="body" data-en="It lives in a hand-woven fiber, in a coffee prepared like a ritual, in the details almost no one notices. Sui is a design hotel made to reveal them: each space reinterprets what makes Colombia unique.">Vive en una fibra tejida a mano, en un café preparado como un ritual, en los detalles que casi nadie mira. Sui es un hotel de diseño hecho para revelarlos: cada espacio reinterpreta lo que hace única a Colombia.</p>
       <p class="lead" data-en="True luxury is discovering what was always there.">El verdadero lujo es descubrir lo que siempre estuvo ahí.</p>
-      <a href="#suites" class="link" data-en="See the suites">Conocer las suites</a>
+      <a href="#suites" class="btn btn--line" data-en="See the suites">Conocer las suites</a>
     </div>
-    <figure class="concept__photo fade"><picture><source type="image/avif" srcset="../img/concept-chinchorro.avif 933w" sizes="(max-width:900px) 92vw, 48vw"><source type="image/webp" srcset="../img/concept-chinchorro.webp 933w" sizes="(max-width:900px) 92vw, 48vw"><img src="../img/concept-chinchorro.webp" alt="Chinchorro rojo colgado en la escalera de Sui" loading="lazy" decoding="async"></picture>
-      <figcaption data-en="Süi: hammock, in the Wayuunaiki language.">Süi: chinchorro, hamaca en wayuunaiki.</figcaption></figure>
+    <div class="concept__photo cgal" id="cGal"></div>
   </div>
 </section>
 
@@ -77,8 +76,18 @@
     <header class="head">
       <div><p class="label">Suites</p>
       <h2 data-en="Eight suites, eight works.">Ocho suites, ocho obras.</h2></div>
-      <p class="body" data-en="Each suite is a one-off, numbered like an art edition: from 1/1 to 1/8. Here you don’t sleep in a room, you inhabit a work, with noble materials, handmade pieces and light that comes in slowly.">Cada suite es una pieza única, numerada como una edición de arte: de 1/1 a 1/8. Aquí no se duerme en una habitación, se habita una obra, con materiales nobles, piezas hechas a mano y luz que entra despacio.</p>
+      <p class="body" data-en="Each suite is a one-off, numbered like an art edition. Here you don’t sleep in a room, you inhabit a work, with noble materials, handmade pieces and light that comes in slowly.">Cada suite es una pieza única, numerada como una edición de arte. Aquí no se duerme en una habitación, se habita una obra, con materiales nobles, piezas hechas a mano y luz que entra despacio.</p>
     </header>
+    <div class="works__bar">
+      <div class="tabs" id="types" role="group" aria-label="Tipo de suite">
+        <button type="button" data-type="all" aria-pressed="true" data-en="All">Todas</button>
+        <button type="button" data-type="patio" aria-pressed="false" data-en="With patio">Con patio</button>
+        <button type="button" data-type="std" aria-pressed="false" data-en="Standard">Estándar</button>
+        <button type="button" data-type="fam" aria-pressed="false" data-en="Family">Familiar</button>
+        <button type="button" data-type="balc" aria-pressed="false" data-en="With balcony">Con balcón</button>
+      </div>
+      <div class="works__nav" id="worksNav"><button type="button" class="arr arr--p" data-move="-1" aria-label="Suites anteriores"></button><p id="worksN"></p><button type="button" class="arr arr--n" data-move="1" aria-label="Suites siguientes"></button></div>
+    </div>
     <ol class="works" id="works"></ol>
     <ul class="amen">
       <li data-en="Piel de Semilla bath products, organic and made in Colombia">Productos de baño de Piel de Semilla, orgánicos y hechos en Colombia</li>
@@ -93,26 +102,26 @@
 <section class="sec ink" id="galerie">
   <div class="wrap">
     <header class="head">
-      <div><p class="label">Sui / Galerie</p>
+      <div><p class="label">Galerie</p>
       <h2 data-en="The heart of the house.">El corazón de la casa.</h2></div>
       <div><p class="body" data-en="Colombian design, craft and art that don’t stay on the wall. Many of the pieces you see and use at Sui, from the furniture to the tableware, are made by local creators. And you can take them home.">Diseño, artesanía y arte colombiano que no se quedan en la pared. Muchas piezas que ves y usas en Sui, del mobiliario a la vajilla, están hechas por creadores locales. Y puedes llevártelas.</p>
-      <a href="#tienda" class="link" data-en="See the pieces">Ver las piezas</a></div>
+      <a href="#tienda" class="btn btn--line" data-en="See the pieces">Ver las piezas</a></div>
     </header>
     <figure class="wide fade"><picture><source type="image/avif" srcset="../img/gal-cover-m.avif 1200w, ../img/gal-cover.avif 2000w" sizes="(max-width:720px) 120vw, 92vw"><source type="image/webp" srcset="../img/gal-cover-m.webp 1200w, ../img/gal-cover.webp 2000w" sizes="(max-width:720px) 120vw, 92vw"><img src="../img/gal-cover.webp" alt="Mesa de la galería con libros y piezas de diseño" loading="lazy" decoding="async"></picture></figure>
 
     <div class="grid brand">
-      <figure class="brand__photo fade"><picture><source type="image/avif" srcset="../img/art-6.avif 800w" sizes="(max-width:900px) 92vw, 48vw"><source type="image/webp" srcset="../img/art-6.webp 800w" sizes="(max-width:900px) 92vw, 48vw"><img src="../img/art-6.webp" alt="Trabajo a mano en el taller" loading="lazy" decoding="async"></picture></figure>
+      <figure class="brand__photo fade"><button type="button" class="zoom" data-gal="taller" data-full="0" aria-label="Ver las fotos del taller"><picture><source type="image/avif" srcset="../img/art-1.avif 933w" sizes="(max-width:900px) 92vw, 48vw"><source type="image/webp" srcset="../img/art-1.webp 933w" sizes="(max-width:900px) 92vw, 48vw"><img src="../img/art-1.webp" alt="Artista en su taller, entre esculturas" loading="lazy" decoding="async"></picture></button></figure>
       <div class="brand__text">
         <p class="label" data-en="Featured brand">Marca destacada</p>
         <h3 class="big">Taller Sostenibilismo</h3>
         <p class="body" data-en="A Medellín studio that works with reclaimed material, where craft and time matter as much as the finished object.">Un taller de Medellín que trabaja con material recuperado, donde el oficio y el tiempo valen tanto como el objeto terminado.</p>
-        <a href="#tienda" class="link" data-en="See the collection">Ver la colección</a>
+        <button type="button" class="btn btn--line" data-gal="taller" data-full="0" data-en="See the collection">Ver la colección</button>
       </div>
     </div>
 
     <div class="block" id="tienda">
       <header class="head">
-        <div><p class="label" data-en="New at Galerie">Nuevo en Galerie</p>
+        <div><p class="label" data-en="New">Novedades</p>
         <h3 class="big" data-en="Just arrived.">Recién llegado.</h3></div>
         <p class="body" data-en="New pieces from the creators we work with. Some are short editions: when they’re gone, they’re gone.">Piezas nuevas de los creadores con los que trabajamos. Algunas son ediciones cortas: cuando se van, se van.</p>
       </header>
@@ -123,28 +132,32 @@
     <div class="block grid" id="agenda">
       <div class="agenda__text">
         <p class="label">Agenda</p>
-        <h3 class="big" data-en="Come by the house.">Pasa por la casa.</h3>
+        <h3 class="big" data-en="Something’s on at the house.">Pasa algo en&nbsp;la&nbsp;casa.</h3>
         <p class="body" data-en="Launches, markets, listening sessions and talks with the people who make Colombian design. Small groups, the way we like it.">Lanzamientos, mercados, listening sessions y charlas con quienes hacen el diseño colombiano. Cupos pequeños, como nos gusta.</p>
       </div>
+      <figure class="agenda__photo fade"><picture><source type="image/avif" srcset="../img/gal-sala-m.avif 1200w, ../img/gal-sala.avif 1600w" sizes="(max-width:1100px) 92vw, 40vw"><source type="image/webp" srcset="../img/gal-sala-m.webp 1200w, ../img/gal-sala.webp 1600w" sizes="(max-width:1100px) 92vw, 40vw"><img src="../img/gal-sala.webp" alt="Recepción de Sui con el mueble de la galería" loading="lazy" decoding="async"></picture></figure>
       <ul class="agenda" id="agendaList"></ul>
     </div>
   </div>
 </section>
 
 <!-- 5. MEDIAS NUEVES -->
-<section class="sec bone" id="medias-nueves">
+<section class="sec sand" id="medias-nueves">
   <div class="wrap">
     <div class="grid mn">
-      <figure class="mn__photo fade"><picture><source type="image/avif" srcset="../img/mn-mesa.avif 1200w" sizes="(max-width:900px) 92vw, 48vw"><source type="image/webp" srcset="../img/mn-mesa.webp 1200w" sizes="(max-width:900px) 92vw, 48vw"><img src="../img/mn-mesa.webp" alt="Mesa servida en Medias Nueves" loading="lazy" decoding="async"></picture></figure>
       <div class="mn__text">
-        <p class="label" data-en="Medias Nueves · Off-hours kitchen">Medias Nueves · Cocina a deshoras</p>
-        <h2 data-en="Hidden flavors, at any hour.">Sabores escondidos, a la hora que sea.</h2>
+        <p class="label" data-en="Café">Café</p>
+        <h2>Medias Nueves.</h2>
         <p class="body" data-en="A café that celebrates Colombian cooking with a modern eye. Tinto de caspete, church empanadas, mote arepas, bolis and raspado: what’s ours, made by hand. And yes, what doesn’t kill you, fattens you.">Un café que celebra la cocina colombiana con mirada moderna. Tinto de caspete, empanada de iglesia, arepa de mote, bolis y raspado: lo nuestro, hecho con las manos. Y sí, lo que no mata engorda.</p>
-        <p class="note">Cra. 47A # 5-67, Patio Bonito</p>
-        <div class="links"><button type="button" class="link" data-wa="mn" data-en="Book a table">Reservar mesa</button>
-        <a class="link link--soft" href="https://instagram.com/mediasnueves.mde" target="_blank" rel="noopener">@mediasnueves.mde</a></div>
+        <ul class="mn__facts">
+          <li><span data-en="Hours to be confirmed">Horario por confirmar</span><b data-en="Monday to Sunday, 7 a.m. to 5 p.m.">Lunes a domingo, 7 a.m. a 5 p.m.</b></li>
+          <li><span>Instagram</span><a href="https://instagram.com/mediasnueves.mde" target="_blank" rel="noopener">@mediasnueves.mde</a></li>
+        </ul>
+        <button type="button" class="btn" data-wa="mn" data-en="Book a table">Reservar mesa</button>
       </div>
+      <div class="mn__photos"><figure class="fade"><picture><source type="image/avif" srcset="../img/mn-carta.avif 933w" sizes="(max-width:760px) 46vw, 24vw"><source type="image/webp" srcset="../img/mn-carta.webp 933w" sizes="(max-width:760px) 46vw, 24vw"><img src="../img/mn-carta.webp" alt="Carta de Medias Nueves" loading="lazy" decoding="async"></picture></figure><figure class="fade"><picture><source type="image/avif" srcset="../img/mn-mesa.avif 1200w" sizes="(max-width:760px) 46vw, 24vw"><source type="image/webp" srcset="../img/mn-mesa.webp 1200w" sizes="(max-width:760px) 46vw, 24vw"><img src="../img/mn-mesa.webp" alt="Mesa servida en Medias Nueves" loading="lazy" decoding="async"></picture></figure></div>
     </div>
+    <h3 class="big mn__h" data-en="Hidden flavors, at any hour.">Sabores escondidos, a la hora que sea.</h3>
     <ul class="dishes" id="dishes"></ul>
   </div>
 </section>
@@ -180,7 +193,8 @@
     <header class="head">
       <div><p class="label" data-en="Reviews">Reseñas</p>
       <h2 data-en="What those who stayed say.">Lo que dicen quienes se quedaron.</h2></div>
-      <a class="link head__end" href="https://www.google.com/maps/search/SUI+Hotel+de+Dise%C3%B1o+Medell%C3%ADn" target="_blank" rel="noopener" data-en="See all on Google">Ver todas en Google</a>
+      <p class="rating" id="rating"></p>
+      <a class="btn btn--line" href="https://www.google.com/maps/search/SUI+Hotel+de+Dise%C3%B1o+Medell%C3%ADn" target="_blank" rel="noopener" data-en="See all on Google">Ver todas en Google</a>
     </header>
     <ul class="quotes" id="quotes"></ul>
   </div>
@@ -209,7 +223,7 @@
           <button type="button" data-cat="verde" aria-pressed="false" data-en="Green">Verde</button>
         </div>
         <ul class="spots" id="spots"></ul>
-        <a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cra.+47A+%23+5-67,+Medell%C3%ADn" data-en="Get directions">Cómo llegar</a>
+        <a class="btn btn--line" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cra.+47A+%23+5-67,+Medell%C3%ADn" data-en="Get directions">Cómo llegar</a>
       </div>
     </div>
   </div>
@@ -219,7 +233,7 @@
 <section class="sec bone" id="instagram">
   <div class="wrap">
     <header class="head"><h2 data-en="What happens in the house.">Lo que pasa en la casa.</h2>
-      <button type="button" class="link head__end" data-ig data-en="Follow on Instagram">Seguir en Instagram</button></header>
+      <button type="button" class="btn btn--line" data-ig data-en="Follow on Instagram">Seguir en Instagram</button></header>
     <ul class="ig">
       <li><picture><source type="image/avif" srcset="../img/ig-1.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-1.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-1.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-2.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-2.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-2.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-3.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-3.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-3.webp" alt="" loading="lazy" decoding="async"></picture></li>
       <li><picture><source type="image/avif" srcset="../img/ig-5.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-5.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-5.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-6.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-6.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-6.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-7.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-7.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-7.webp" alt="" loading="lazy" decoding="async"></picture></li>
@@ -247,6 +261,14 @@
     </div>
   </div>
 </footer>
+
+<!-- reserva que acompaña el recorrido (computador) -->
+<div class="dock" id="dock" role="group" aria-label="Reserva">
+  <button type="button" data-book="in"><span data-en="Check-in">Llegada</span><b data-out="in">—</b></button>
+  <button type="button" data-book="out"><span data-en="Check-out">Salida</span><b data-out="out">—</b></button>
+  <button type="button" data-book="guests"><span data-en="Guests">Huéspedes</span><b data-out="guests">2</b></button>
+  <button type="button" class="btn" id="dockGo" data-en="Check availability">Ver disponibilidad</button>
+</div>
 
 <!-- WhatsApp -->
 <div class="wa" id="wa" hidden>
@@ -294,6 +316,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>
