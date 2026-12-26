@@ -105,6 +105,8 @@ const pic = (n, sizes, alt = '') => {
 };
 const toast = (msg) => { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(() => el.classList.remove('on'), 4200); };
 const openWA = (text) => window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+// abre una ventana sin dejar seleccionada la ×: el foco queda en la ventana misma
+const show = (d) => { d.tabIndex = -1; if (!d.open) d.showModal(); d.focus({ preventScroll: true }); };
 const num = (i) => `1/${i + 1}`;
 
 /* ---------- contenido ---------- */
@@ -187,7 +189,7 @@ function openBook(step, suite = '') {
   B.step = step === 'out' ? 'out' : 'in'; B.suite = suite;
   B.max = suite ? SUITES.find((s) => s.name === suite).facts.guests : 4; B.guests = Math.min(B.guests, B.max); sync();
   const v = B.in || today; B.view = new Date(v.getFullYear(), v.getMonth(), 1);
-  drawBook(); if (!$('#book').open) $('#book').showModal();
+  drawBook(); show($('#book'));
 }
 function goCloudbeds() {
   if (!B.in || !B.out) return openBook('out');
@@ -215,16 +217,32 @@ $('#book').addEventListener('close', () => { if (!B.out) { B.out = day(B.in, 1);
 /* ---------- ficha de suite ---------- */
 function openRoom(i) {
   const s = SUITES[i], c = COVER[s.id], order = [c, ...[1, 2, 3, 4, 5].filter((n) => n !== c)];
+  const ok = SUITES.map((x, n) => (x.soon ? -1 : n)).filter((n) => n >= 0), at = ok.indexOf(i), prev = ok[(at - 1 + ok.length) % ok.length], next = ok[(at + 1) % ok.length];
   $('#roomIn').innerHTML = `<button type="button" class="x" data-close aria-label="${L('Cerrar', 'Close')}"></button>
   <div class="wrap grid room__in">
     <ul class="room__photos">${order.map((n, k) => `<li>${pic(`${s.id}-${n}`, '(max-width:760px) 190vw, 62vw', `Suite ${s.name}, ${L('foto', 'photo')} ${k + 1}`)}</li>`).join('')}</ul>
+    <div class="pager"><button type="button" class="arr arr--p" data-photo="-1" aria-label="${L('Foto anterior', 'Previous photo')}"></button><p id="photoN"></p><button type="button" class="arr arr--n" data-photo="1" aria-label="${L('Foto siguiente', 'Next photo')}"></button></div>
     <div class="room__info"><div class="room__stick">
       <p class="label">Suite ${num(i)}</p><h2>${s.name}</h2><p class="body">${t(s.phrase)}</p>
       <ul class="facts"><li><span>${L('Tipo', 'Type')}</span>${t(TYPE[s.type])}</li><li><span>${L('Cama', 'Bed')}</span>${t(s.facts.bed)}</li><li><span>${L('Huéspedes', 'Guests')}</span>${s.facts.guests}</li><li><span>${L('Baño', 'Bathroom')}</span>${L('Privado', 'Private')}</li></ul>
       <div class="room__go"><button type="button" class="btn" data-book data-for="${s.name}">${L('Reservar esta suite', 'Book this suite')}</button></div>
       <div class="room__pz"><p class="label">${L('Piezas de esta suite', 'Pieces in this suite')}</p><ul>${s.pieces.map((k) => `<li>${pic(PIECES[k].img, '120px')}${t(PIECES[k])}</li>`).join('')}</ul></div>
+      <nav class="room__nav" aria-label="${L('Otras suites', 'Other suites')}"><button type="button" data-suite="${prev}"><span>${L('Anterior', 'Previous')}</span>${SUITES[prev].name}</button><button type="button" data-suite="${next}"><span>${L('Siguiente', 'Next')}</span>${SUITES[next].name}</button></nav>
     </div></div></div>`;
-  const d = $('#room'); d.showModal(); d.scrollTop = 0;
+  const d = $('#room'); show(d); d.scrollTop = 0; pager();
+}
+
+// paginación de las fotos en celular: se lee del deslizamiento, así dedo y flechas dicen lo mismo
+function pager() {
+  const ul = $('.room__photos'), n = ul.children.length; let at = -1, wait = false;
+  const paint = () => {
+    wait = false; const k = Math.round(ul.scrollLeft / ul.clientWidth); if (k === at) return; at = k;
+    $('#photoN').textContent = L(`Foto ${k + 1} de ${n}`, `Photo ${k + 1} of ${n}`);
+    $('[data-photo="-1"]').disabled = k <= 0; $('[data-photo="1"]').disabled = k >= n - 1;
+  };
+  ul.addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(paint); } }, { passive: true });
+  $$('[data-photo]').forEach((b) => b.addEventListener('click', () => ul.scrollTo({ left: (at + +b.dataset.photo) * ul.clientWidth, behavior: 'smooth' })));
+  paint();
 }
 
 /* ---------- clics ---------- */
@@ -247,13 +265,13 @@ document.addEventListener('click', (e) => {
   if ((b = hit('[data-wa]'))) return openWA(t(MSG[b.dataset.wa]));
   if ((b = hit('[data-piece]'))) return openWA(L(`Hola Sui Galerie, me interesa la pieza: ${b.dataset.piece}.`, `Hi Sui Galerie, I’m interested in: ${b.dataset.piece}.`));
   if ((b = hit('[data-event]'))) return openWA(L(`Hola Sui, quiero reservar un cupo para: ${b.dataset.event}.`, `Hi Sui, I’d like to save a spot for: ${b.dataset.event}.`));
-  if ((b = hit('[data-quote]'))) { $('#quoteForm').elements.type.value = b.dataset.quote; return $('#quote').showModal(); }
+  if ((b = hit('[data-quote]'))) { $('#quoteForm').elements.type.value = b.dataset.quote; return show($('#quote')); }
   if ((b = hit('[data-lang]'))) return setLang(b.dataset.lang);
   if ((b = hit('[data-cat]'))) { cat = b.dataset.cat; $$('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', x === b)); return spots(); }
   if (hit('[data-ig]')) return CONFIG.instagram ? window.open(CONFIG.instagram, '_blank', 'noopener') : toast(L('Instagram de Sui por confirmar', 'Sui Instagram to be confirmed'));
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !wa.hidden) { waOpen(false); $('#waBtn').focus(); } });
-$('#burger').addEventListener('click', () => $('#menu').showModal());
+$('#burger').addEventListener('click', () => show($('#menu')));
 $('#stayGo').addEventListener('click', goCloudbeds);
 $('#news').addEventListener('submit', (e) => { e.preventDefault(); toast(L('El newsletter aún no está conectado', 'The newsletter is not connected yet')); });
 $('#quoteForm').addEventListener('submit', (e) => {
