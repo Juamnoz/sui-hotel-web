@@ -66,7 +66,7 @@ const DISHES = [
   { img: 'mn-plato1', name: { es: 'Costilla & mote', en: 'Ribs & mote' }, desc: { es: 'Costilla glaseada, ensalada fresca y su consomé.', en: 'Glazed ribs, fresh salad and broth.' } },
   { img: 'mn-chef', name: { es: 'La cocina', en: 'The kitchen' }, desc: { es: 'Cocina colombiana, hecha con las manos.', en: 'Colombian cooking, made by hand.' } },
   { img: 'mn-plato2', name: { es: 'Bowl de frutas', en: 'Fruit bowl' }, desc: { es: 'Frutas de temporada, granola y miel de caña.', en: 'Seasonal fruit, granola and cane honey.' } },
-  { img: 'mn-terraza', wide: true, name: { es: 'La terraza', en: 'The terrace' }, desc: { es: 'Luz de tarde y granito.', en: 'Afternoon light and granite.' } },
+  { img: 'mn-terraza', name: { es: 'La terraza', en: 'The terrace' }, desc: { es: 'Luz de tarde y granito.', en: 'Afternoon light and granite.' } },
   { img: 'mn-plato3', name: { es: 'Desayuno paisa', en: 'Paisa breakfast' }, desc: { es: 'Chicharrón, huevo, arepa y hogao.', en: 'Pork belly, egg, arepa and hogao.' } },
   { img: 'mn-coctel', name: { es: 'La barra', en: 'The bar' }, desc: { es: 'Cocteles de la casa.', en: 'House cocktails.' } },
   { img: 'mn-cafe', name: { es: 'Tinto de caspete', en: 'Caspete coffee' }, desc: { es: 'Café colombiano servido en barro, como en el pueblo.', en: 'Colombian coffee served in clay, small-town style.' } }
@@ -123,7 +123,7 @@ function render() {
     <h4>${t(p.name)}</h4><p>${p.author}, ${p.origin}<br>${t(p.tech)}<br>${p.stock === 1 ? L('Pieza única', 'One of a kind') : L(`Quedan ${p.stock}`, `${p.stock} left`)}</p>
     <div class="pieces__row"><span>${p.price}</span><button type="button" class="link link--soft" data-piece="${t(p.name)}">${L('Lo quiero', 'I want it')}</button></div></li>`).join('');
   $('#agendaList').innerHTML = AGENDA.map((a) => `<li><time>${a.d} ${t(a.m).toLowerCase()}</time><div><h4>${t(a.title)}</h4><p>${t(a.info)}</p></div><button type="button" class="btn btn--line btn--s" data-event="${t(a.title)}">${L('Reservar cupo', 'Save a spot')}</button></li>`).join('');
-  $('#dishes').innerHTML = DISHES.map((d) => `<li${d.wide ? ' class="wide"' : ''}><figure>${pic(d.img, d.wide ? '(max-width:760px) 110vw, 46vw' : '(max-width:760px) 70vw, 26vw', t(d.name))}</figure><h4>${t(d.name)}</h4><p>${t(d.desc)}</p></li>`).join(''); dishAt();
+  $('#dishes').innerHTML = DISHES.map((d) => `<li><figure>${pic(d.img, d.img === 'mn-terraza' ? '(max-width:760px) 120vw, 46vw' : '(max-width:760px) 70vw, 26vw', t(d.name))}</figure><h4>${t(d.name)}</h4><p>${t(d.desc)}</p></li>`).join(''); dishAt();
   $('#quotes').innerHTML = REVIEWS.slice(0, 3).map((r) => `<li><blockquote>${t(r.q)}</blockquote><p class="note">${r.who}, ${r.from} · ${L('Texto de ejemplo', 'Sample text')}</p></li>`).join('');
   $('#cGal').innerHTML = `<ul data-photos id="cPhotos">${CONCEPT.map(([n, c], k) => `<li><button type="button" class="zoom" data-gal="concept" data-full="${k}" aria-label="${L('Ver en pantalla completa', 'View full screen')}: ${t(c)}">${pic(n, '(max-width:760px) 92vw, 46vw', t(c))}</button><p class="cap">${t(c)}</p></li>`).join('')}</ul>${pagerHTML()}`;
   pager($('#cGal'));
@@ -152,13 +152,10 @@ function worksAt() {
 }
 { let wait = false; const go = () => { if (!wait) { wait = true; requestAnimationFrame(() => { wait = false; worksAt(); }); } };
   $('#works').addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); }
-// medias nueves: fila de platos y momentos, y el video de la calle solo mientras se ve
+// medias nueves: fila de platos y momentos
 function dishAt() { const u = $('#dishes'); $('[data-dish="-1"]').disabled = u.scrollLeft < 4; $('[data-dish="1"]').disabled = u.scrollLeft >= u.scrollWidth - u.clientWidth - 4; }
 $('#dishes').addEventListener('scroll', dishAt, { passive: true }); addEventListener('resize', dishAt);
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-  const v = $('#mnVideo'); v.muted = true;
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.src ||= v.dataset.src; v.play().catch(() => {}); } else v.pause(); }, { rootMargin: '150px 0px' }).observe(v);
-}
+addEventListener('touchstart', () => {}, { passive: true }); // el iPhone solo pinta el botón al tocarlo si hay esto
 // las fotos de las filas que se deslizan se cargan al acercarse, para que no aparezcan vacías al pasar
 let nio;
 function near() {

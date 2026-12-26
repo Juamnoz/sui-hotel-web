@@ -11,7 +11,7 @@
 <link rel="preload" as="image" type="image/avif" imagesrcset="../img/hero-4-m.avif 1200w, ../img/hero-4.avif 2000w" imagesizes="(max-width:720px) 290vw, 100vw" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/LexendDeca-VariableFont_wght.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/CoreSansA35Light.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -146,7 +146,7 @@
         <button type="button" class="btn" data-wa="mn" data-en="Book a table">Reservar mesa</button>
       </div>
       <div class="mn__duo">
-        <video id="mnVideo" muted loop playsinline preload="none" poster="../video/c2610.webp" data-src="../video/c2610.mp4" aria-label="La entrada de Medias Nueves en la calle"></video>
+        <picture class="mn__main"><source type="image/avif" srcset="../img/mn-plato4.avif 800w" sizes="(max-width:760px) 82vw, 36vw"><source type="image/webp" srcset="../img/mn-plato4.webp 800w" sizes="(max-width:760px) 82vw, 36vw"><img src="../img/mn-plato4.webp" alt="Desayuno de Medias Nueves servido en la mesa" loading="lazy" decoding="async"></picture>
         <figure><picture><source type="image/avif" srcset="../img/mn-carta.avif 933w" sizes="(max-width:760px) 46vw, 24vw"><source type="image/webp" srcset="../img/mn-carta.webp 933w" sizes="(max-width:760px) 46vw, 24vw"><img src="../img/mn-carta.webp" alt="Carta de Medias Nueves" loading="lazy" decoding="async"></picture></figure>
         <p class="mn__tag" data-en="Off-hours kitchen">Cocina a deshoras</p>
       </div>
@@ -315,6 +315,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js?v=7" defer></script>
+<script src="app.js?v=8" defer></script>
 </body>
 </html>
