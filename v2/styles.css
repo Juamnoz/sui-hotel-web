@@ -214,7 +214,9 @@ figcaption{font-size:14px;font-weight:400;color:var(--mute);margin-top:12px}
 .spots span{color:var(--mute);white-space:nowrap}
 .ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap)}
 .ig a,.ig picture{display:block}
-.ig img{aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+#igTabs{margin-bottom:24px}
+.ig[hidden]{display:none}
+.ig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
 
 /* ---------- pie ---------- */
 .foot{padding:clamp(64px,7vw,112px) 0 36px;font-size:16px;font-weight:400}

@@ -1,11 +1,10 @@
 /* SUI · Hotel de Diseño — versión 2 */
 (() => {
 'use strict';
-const CONFIG = { whatsapp: '573113241349', cloudbeds: 'I0ZuHX', instagram: '', // cuenta de Sui, por confirmar; mientras falte, la sección lleva al perfil de Medias Nueves
+const CONFIG = { whatsapp: '573113241349', cloudbeds: 'I0ZuHX',
   google: { rating: '', count: '' } }; // calificación y número de reseñas reales, por confirmar
 // datos de cada suite que entrega el hotel; mientras falten, la tarjeta lo dice. Ej.: wayu: { work: 'Obra', artist: 'Artista', m2: 28 }
 const WORKS = {};
-if (CONFIG.instagram) document.querySelectorAll('[data-ig]').forEach(a => { a.href = CONFIG.instagram; });
 const CONCEPT = [['concept-chinchorro', { es: 'Süi: chinchorro, hamaca en wayuunaiki.', en: 'Süi: hammock, in the Wayuunaiki language.' }], ['mn-cafe', { es: 'Tinto de caspete, servido en barro.', en: 'Caspete coffee, served in clay.' }], ['pz-lampara', { es: 'Lámpara Garza, fibra y metal.', en: 'Garza lamp, fiber and metal.' }], ['pz-ceramica', { es: 'Platos de barro bruñido.', en: 'Burnished clay plates.' }], ['concept-luz', { es: 'La escalera de la casa.', en: 'The staircase of the house.' }]];
 const TALLER = [['art-1', { es: 'Artista en su taller', en: 'Artist in the studio' }], ['art-2', { es: 'Vasija de corteza', en: 'Bark vessel' }], ['art-4', { es: 'Escultura de color', en: 'Color sculpture' }], ['art-3', { es: 'Piezas colgadas en el taller', en: 'Pieces hanging in the studio' }], ['art-5', { es: 'En el taller', en: 'In the studio' }], ['art-6', { es: 'Trabajo a mano', en: 'Handwork' }], ['art-7', { es: 'Interior del taller', en: 'Inside the studio' }], ['art-8', { es: 'Herramientas', en: 'Tools' }]];
 
@@ -351,6 +350,8 @@ document.addEventListener('click', (e) => {
   if ((b = hit('[data-piece]'))) return openWA(L(`Hola Sui Galerie, me interesa la pieza: ${b.dataset.piece}.`, `Hi Sui Galerie, I’m interested in: ${b.dataset.piece}.`));
   if ((b = hit('[data-event]'))) return openWA(L(`Hola Sui, quiero reservar un cupo para: ${b.dataset.event}.`, `Hi Sui, I’d like to save a spot for: ${b.dataset.event}.`));
   if ((b = hit('[data-quote]'))) { $('#quoteForm').elements.type.value = b.dataset.quote; return show($('#quote')); }
+  if ((b = hit('[data-igof]'))) { // publicaciones fijas: Sui o Medias Nueves
+    const u = b.dataset.igof; $$('[data-igof]').forEach((x) => x.setAttribute('aria-pressed', x === b)); $$('[data-igl]').forEach((l) => { l.hidden = l.dataset.igl !== u; }); $('#igGo').href = `https://www.instagram.com/${u}/`; return; }
   if ((b = hit('[data-lang]'))) return setLang(b.dataset.lang);
   if ((b = hit('[data-type]'))) { type = b.dataset.type; $$('[data-type]').forEach((x) => x.setAttribute('aria-pressed', x === b)); works(); return near(); }
   if ((b = hit('[data-move]'))) { const ul = $('#works'); return ul.scrollBy({ left: b.dataset.move * step() * Math.max(1, Math.floor((ul.clientWidth + 40) / step())), behavior: 'smooth' }); }

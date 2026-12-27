@@ -11,7 +11,7 @@
 <link rel="preload" as="image" type="image/avif" imagesrcset="../img/hero-4-m.avif 1200w, ../img/hero-4.avif 2000w" imagesizes="(max-width:720px) 290vw, 100vw" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/LexendDeca-VariableFont_wght.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/CoreSansA35Light.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -140,7 +140,7 @@
         <h2>Medias<br>Nueves.</h2>
         <p class="body" data-en="A café that celebrates Colombian cooking with a modern eye. Tinto de caspete, church empanadas, mote arepas, bolis and raspado: what’s ours, made by hand. And yes, what doesn’t kill you, fattens you.">Un café que celebra la cocina colombiana con mirada moderna. Tinto de caspete, empanada de iglesia, arepa de mote, bolis y raspado: lo nuestro, hecho con las manos. Y sí, lo que no mata engorda.</p>
         <ul class="mn__facts">
-          <li><span data-en="Hours to be confirmed">Horario por confirmar</span><b data-en="Monday to Sunday, 7 a.m. to 5 p.m.">Lunes a domingo, 7 a.m. a 5 p.m.</b></li>
+          <li><span data-en="Hours">Horario</span><b data-en="Monday to Sunday, 7 a.m. to 4 p.m.">Lunes a domingo, 7 a.m. a 4 p.m.</b></li>
           <li><span>Instagram</span><a href="https://instagram.com/mediasnueves.mde" target="_blank" rel="noopener">@mediasnueves.mde</a></li>
         </ul>
         <button type="button" class="btn" data-wa="mn" data-en="Book a table">Reservar mesa</button>
@@ -227,10 +227,25 @@
 <section class="sec bone" id="instagram">
   <div class="wrap">
     <header class="head"><h2 data-en="What happens in the house.">Lo que pasa en la casa.</h2>
-      <a class="btn btn--line" data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" data-en="Follow on Instagram">Seguir en Instagram</a></header>
-    <ul class="ig">
-      <li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-1.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-1.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-1.webp" alt="" loading="lazy" decoding="async"></picture></a></li><li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-2.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-2.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-2.webp" alt="" loading="lazy" decoding="async"></picture></a></li><li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-3.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-3.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-3.webp" alt="" loading="lazy" decoding="async"></picture></a></li>
-      <li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-5.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-5.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-5.webp" alt="" loading="lazy" decoding="async"></picture></a></li><li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-6.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-6.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-6.webp" alt="" loading="lazy" decoding="async"></picture></a></li><li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-7.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-7.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-7.webp" alt="" loading="lazy" decoding="async"></picture></a></li>
+      <a class="btn btn--line" id="igGo" href="https://www.instagram.com/sui.mde/" target="_blank" rel="noopener" data-en="Follow on Instagram">Seguir en Instagram</a></header>
+    <div class="tabs" id="igTabs" role="group" aria-label="Instagram">
+      <button type="button" data-igof="sui.mde" aria-pressed="true">Sui</button><button type="button" data-igof="mediasnueves.mde" aria-pressed="false">Medias Nueves</button>
+    </div>
+    <ul class="ig" data-igl="sui.mde">
+      <li><a href="https://www.instagram.com/p/Dg74Is-Fd4G/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-sui-1.avif"><img src="../img/post-sui-1.webp" width="640" height="800" alt="El arte de regalar, en Instagram" loading="lazy" decoding="async"></picture></a></li>
+      <li><a href="https://www.instagram.com/p/Dfno6TCFT4R/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-sui-2.avif"><img src="../img/post-sui-2.webp" width="640" height="800" alt="Una casa de diseño donde puedes hospedarte, en Instagram" loading="lazy" decoding="async"></picture></a></li>
+      <li><a href="https://www.instagram.com/p/De0T3UFlThr/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-sui-3.avif"><img src="../img/post-sui-3.webp" width="640" height="800" alt="Amenidades botánicas de Sui, en Instagram" loading="lazy" decoding="async"></picture></a></li>
+      <li><a href="https://www.instagram.com/p/Ddp0w98lUu4/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-sui-4.avif"><img src="../img/post-sui-4.webp" width="640" height="800" alt="Los libros en las mesas de Sui, en Instagram" loading="lazy" decoding="async"></picture></a></li>
+      <li><a href="https://www.instagram.com/reel/Dabjdm3hyBp/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-sui-5.avif"><img src="../img/post-sui-5.webp" width="640" height="800" alt="Trabajar en Sui, en Instagram" loading="lazy" decoding="async"></picture></a></li>
+      <li><a href="https://www.instagram.com/p/DZndxEolVZn/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-sui-6.avif"><img src="../img/post-sui-6.webp" width="640" height="800" alt="El taller de alejandrotob, en Instagram" loading="lazy" decoding="async"></picture></a></li>
+    </ul>
+    <ul class="ig" data-igl="mediasnueves.mde" hidden>
+      <li><a href="https://www.instagram.com/reel/DhGKSL2RSMn/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-mn-1.avif"><img src="../img/post-mn-1.webp" width="640" height="800" alt="Chorizos antioqueños, en Instagram" loading="lazy" decoding="async"></picture></a></li>
+      <li><a href="https://www.instagram.com/reel/Dg8Ie10BMxZ/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-mn-2.avif"><img src="../img/post-mn-2.webp" width="640" height="800" alt="El cremoso, en Instagram" loading="lazy" decoding="async"></picture></a></li>
+      <li><a href="https://www.instagram.com/reel/DgkcYn6BFDt/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-mn-3.avif"><img src="../img/post-mn-3.webp" width="640" height="800" alt="Buñuelos de diciembre, en Instagram" loading="lazy" decoding="async"></picture></a></li>
+      <li><a href="https://www.instagram.com/p/DggaXn1kWqd/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-mn-4.avif"><img src="../img/post-mn-4.webp" width="640" height="800" alt="La cocina de Medias Nueves, en Instagram" loading="lazy" decoding="async"></picture></a></li>
+      <li><a href="https://www.instagram.com/p/DgS09rYo02f/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-mn-5.avif"><img src="../img/post-mn-5.webp" width="640" height="800" alt="Nuevo plato, en Instagram" loading="lazy" decoding="async"></picture></a></li>
+      <li><a href="https://www.instagram.com/p/DgD1jlDo3X6/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="../img/post-mn-6.avif"><img src="../img/post-mn-6.webp" width="640" height="800" alt="El milo, en Instagram" loading="lazy" decoding="async"></picture></a></li>
     </ul>
   </div>
 </section>
@@ -311,6 +326,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js?v=9" defer></script>
+<script src="app.js?v=10" defer></script>
 </body>
 </html>
