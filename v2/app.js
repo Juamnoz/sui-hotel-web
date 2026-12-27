@@ -1,10 +1,11 @@
 /* SUI · Hotel de Diseño — versión 2 */
 (() => {
 'use strict';
-const CONFIG = { whatsapp: '573113241349', cloudbeds: 'I0ZuHX', instagram: '', // Instagram: falta la cuenta
+const CONFIG = { whatsapp: '573113241349', cloudbeds: 'I0ZuHX', instagram: '', // cuenta de Sui, por confirmar; mientras falte, la sección lleva al perfil de Medias Nueves
   google: { rating: '', count: '' } }; // calificación y número de reseñas reales, por confirmar
 // datos de cada suite que entrega el hotel; mientras falten, la tarjeta lo dice. Ej.: wayu: { work: 'Obra', artist: 'Artista', m2: 28 }
 const WORKS = {};
+if (CONFIG.instagram) document.querySelectorAll('[data-ig]').forEach(a => { a.href = CONFIG.instagram; });
 const CONCEPT = [['concept-chinchorro', { es: 'Süi: chinchorro, hamaca en wayuunaiki.', en: 'Süi: hammock, in the Wayuunaiki language.' }], ['mn-cafe', { es: 'Tinto de caspete, servido en barro.', en: 'Caspete coffee, served in clay.' }], ['pz-lampara', { es: 'Lámpara Garza, fibra y metal.', en: 'Garza lamp, fiber and metal.' }], ['pz-ceramica', { es: 'Platos de barro bruñido.', en: 'Burnished clay plates.' }], ['concept-luz', { es: 'La escalera de la casa.', en: 'The staircase of the house.' }]];
 const TALLER = [['art-1', { es: 'Artista en su taller', en: 'Artist in the studio' }], ['art-2', { es: 'Vasija de corteza', en: 'Bark vessel' }], ['art-4', { es: 'Escultura de color', en: 'Color sculpture' }], ['art-3', { es: 'Piezas colgadas en el taller', en: 'Pieces hanging in the studio' }], ['art-5', { es: 'En el taller', en: 'In the studio' }], ['art-6', { es: 'Trabajo a mano', en: 'Handwork' }], ['art-7', { es: 'Interior del taller', en: 'Inside the studio' }], ['art-8', { es: 'Herramientas', en: 'Tools' }]];
 
@@ -355,7 +356,6 @@ document.addEventListener('click', (e) => {
   if ((b = hit('[data-move]'))) { const ul = $('#works'); return ul.scrollBy({ left: b.dataset.move * step() * Math.max(1, Math.floor((ul.clientWidth + 40) / step())), behavior: 'smooth' }); }
   if ((b = hit('[data-dish]'))) { const u = $('#dishes'); return u.scrollBy({ left: b.dataset.dish * u.clientWidth * .7, behavior: 'smooth' }); }
   if ((b = hit('[data-cat]'))) { cat = b.dataset.cat; $$('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', x === b)); return spots(); }
-  if (hit('[data-ig]')) return CONFIG.instagram ? window.open(CONFIG.instagram, '_blank', 'noopener') : toast(L('Instagram de Sui por confirmar', 'Sui Instagram to be confirmed'));
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !wa.hidden) { waOpen(false); $('#waBtn').focus(); } });
 $('#burger').addEventListener('click', () => show($('#menu')));

@@ -11,7 +11,7 @@
 <link rel="preload" as="image" type="image/avif" imagesrcset="../img/hero-4-m.avif 1200w, ../img/hero-4.avif 2000w" imagesizes="(max-width:720px) 290vw, 100vw" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/LexendDeca-VariableFont_wght.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/CoreSansA35Light.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -136,7 +136,7 @@
   <div class="wrap">
     <div class="grid mn">
       <div class="mn__text">
-        <p class="label" data-en="Café">Café</p>
+        <p class="label" data-en="Off-hours kitchen">Cocina a deshoras</p>
         <h2>Medias<br>Nueves.</h2>
         <p class="body" data-en="A café that celebrates Colombian cooking with a modern eye. Tinto de caspete, church empanadas, mote arepas, bolis and raspado: what’s ours, made by hand. And yes, what doesn’t kill you, fattens you.">Un café que celebra la cocina colombiana con mirada moderna. Tinto de caspete, empanada de iglesia, arepa de mote, bolis y raspado: lo nuestro, hecho con las manos. Y sí, lo que no mata engorda.</p>
         <ul class="mn__facts">
@@ -148,12 +148,8 @@
       <div class="mn__duo">
         <picture class="mn__main"><source type="image/avif" srcset="../img/mn-plato4.avif 800w" sizes="(max-width:760px) 82vw, 36vw"><source type="image/webp" srcset="../img/mn-plato4.webp 800w" sizes="(max-width:760px) 82vw, 36vw"><img src="../img/mn-plato4.webp" alt="Desayuno de Medias Nueves servido en la mesa" loading="lazy" decoding="async"></picture>
         <figure><picture><source type="image/avif" srcset="../img/mn-carta.avif 933w" sizes="(max-width:760px) 46vw, 24vw"><source type="image/webp" srcset="../img/mn-carta.webp 933w" sizes="(max-width:760px) 46vw, 24vw"><img src="../img/mn-carta.webp" alt="Carta de Medias Nueves" loading="lazy" decoding="async"></picture></figure>
-        <p class="mn__tag" data-en="Off-hours kitchen">Cocina a deshoras</p>
       </div>
     </div>
-    <ul class="mn__line">
-      <li>Tinto de caspete</li><li>Empanada de iglesia</li><li>Arepa de mote</li><li data-en="What doesn’t kill you, fattens you">Lo que no mata, engorda</li>
-    </ul>
     <div class="mn__bar"><h3 class="big" data-en="Hidden flavors, at any hour.">Sabores escondidos, a la hora que sea.</h3>
       <div class="works__nav"><button type="button" class="arr arr--p" data-dish="-1" aria-label="Fotos anteriores"></button><button type="button" class="arr arr--n" data-dish="1" aria-label="Fotos siguientes"></button></div></div>
     <ul class="dishes" id="dishes"></ul>
@@ -231,10 +227,10 @@
 <section class="sec bone" id="instagram">
   <div class="wrap">
     <header class="head"><h2 data-en="What happens in the house.">Lo que pasa en la casa.</h2>
-      <button type="button" class="btn btn--line" data-ig data-en="Follow on Instagram">Seguir en Instagram</button></header>
+      <a class="btn btn--line" data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" data-en="Follow on Instagram">Seguir en Instagram</a></header>
     <ul class="ig">
-      <li><picture><source type="image/avif" srcset="../img/ig-1.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-1.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-1.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-2.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-2.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-2.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-3.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-3.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-3.webp" alt="" loading="lazy" decoding="async"></picture></li>
-      <li><picture><source type="image/avif" srcset="../img/ig-5.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-5.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-5.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-6.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-6.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-6.webp" alt="" loading="lazy" decoding="async"></picture></li><li><picture><source type="image/avif" srcset="../img/ig-7.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-7.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-7.webp" alt="" loading="lazy" decoding="async"></picture></li>
+      <li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-1.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-1.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-1.webp" alt="" loading="lazy" decoding="async"></picture></a></li><li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-2.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-2.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-2.webp" alt="" loading="lazy" decoding="async"></picture></a></li><li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-3.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-3.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-3.webp" alt="" loading="lazy" decoding="async"></picture></a></li>
+      <li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-5.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-5.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-5.webp" alt="" loading="lazy" decoding="async"></picture></a></li><li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-6.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-6.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-6.webp" alt="" loading="lazy" decoding="async"></picture></a></li><li><a data-ig href="https://www.instagram.com/mediasnueves.mde/" target="_blank" rel="noopener" aria-label="Medias Nueves en Instagram"><picture><source type="image/avif" srcset="../img/ig-7.avif 600w" sizes="(max-width:720px) 46vw, 24vw"><source type="image/webp" srcset="../img/ig-7.webp 600w" sizes="(max-width:720px) 46vw, 24vw"><img src="../img/ig-7.webp" alt="" loading="lazy" decoding="async"></picture></a></li>
     </ul>
   </div>
 </section>
@@ -315,6 +311,6 @@
 </dialog>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js?v=8" defer></script>
+<script src="app.js?v=9" defer></script>
 </body>
 </html>
